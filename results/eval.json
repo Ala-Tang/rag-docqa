@@ -1,0 +1,176 @@
+{
+  "command": "uv run python -m ragqa.evaluate --sample 2000 --seed 0",
+  "config": {
+    "name": "eval",
+    "questions": 2000,
+    "total_questions": 10570,
+    "seed": 0,
+    "offset": 0,
+    "passages": 2067,
+    "index": "paragraph",
+    "chunks": 2067,
+    "embedder": "BAAI/bge-small-en-v1.5",
+    "reranker": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "bm25": {
+      "k1": 1.0,
+      "b": 0.75
+    },
+    "rrf_k": 1,
+    "fusion_depth": 50,
+    "rerank_depth": 20,
+    "qa_top_k": 5
+  },
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16
+  },
+  "retrieval": {
+    "bm25": {
+      "questions": 2000,
+      "recall@1": 0.7645,
+      "recall@1_ci95": [
+        0.7454075921254767,
+        0.782578252663852
+      ],
+      "recall@5": 0.9295,
+      "recall@5_ci95": [
+        0.9174379936309925,
+        0.9399152023501668
+      ],
+      "recall@10": 0.957,
+      "recall@10_ci95": [
+        0.9471986939284612,
+        0.9650490605846699
+      ],
+      "mrr@10": 0.836271626984127,
+      "latency_ms": {
+        "mean": 0.31345524983044015,
+        "p50": 0.2693999995244667,
+        "p95": 0.7042000070214272
+      }
+    },
+    "dense": {
+      "questions": 2000,
+      "recall@1": 0.693,
+      "recall@1_ci95": [
+        0.6724308480695134,
+        0.7128291445366886
+      ],
+      "recall@5": 0.899,
+      "recall@5_ci95": [
+        0.8850192659476622,
+        0.9114508742071284
+      ],
+      "recall@10": 0.9435,
+      "recall@10_ci95": [
+        0.9325048021273105,
+        0.9527947145610346
+      ],
+      "mrr@10": 0.7828634920634922,
+      "latency_ms": {
+        "mean": 8.647595200018259,
+        "p50": 8.22129999869503,
+        "p95": 11.010799993528053
+      }
+    },
+    "hybrid": {
+      "questions": 2000,
+      "recall@1": 0.7785,
+      "recall@1_ci95": [
+        0.7597762912939947,
+        0.7961558742025197
+      ],
+      "recall@5": 0.96,
+      "recall@5_ci95": [
+        0.9504928712535343,
+        0.9677433805539937
+      ],
+      "recall@10": 0.9835,
+      "recall@10_ci95": [
+        0.97691889840248,
+        0.9882272488778242
+      ],
+      "mrr@10": 0.8586559523809524,
+      "latency_ms": {
+        "mean": 9.250119750133308,
+        "p50": 8.868899996741675,
+        "p95": 11.671099986415356
+      }
+    },
+    "hybrid+rerank": {
+      "questions": 2000,
+      "recall@1": 0.8755,
+      "recall@1_ci95": [
+        0.8603065753320525,
+        0.8892536693499622
+      ],
+      "recall@5": 0.983,
+      "recall@5_ci95": [
+        0.976338670955687,
+        0.9878093934422175
+      ],
+      "recall@10": 0.9905,
+      "recall@10_ci95": [
+        0.9852094988443749,
+        0.993909808789522
+      ],
+      "mrr@10": 0.9215656746031745,
+      "latency_ms": {
+        "mean": 729.7028406498358,
+        "p50": 691.851299998234,
+        "p95": 1114.4471000006888
+      }
+    }
+  },
+  "answers": [
+    {
+      "generator": "extractive-span",
+      "context": "bm25",
+      "em": 0.1565,
+      "f1": 0.23260842801390874,
+      "refused": 0.005,
+      "questions": 2000
+    },
+    {
+      "generator": "extractive-span",
+      "context": "dense",
+      "em": 0.156,
+      "f1": 0.2336529950255872,
+      "refused": 0.017,
+      "questions": 2000
+    },
+    {
+      "generator": "extractive-span",
+      "context": "hybrid",
+      "em": 0.1595,
+      "f1": 0.2401589361630731,
+      "refused": 0.0035,
+      "questions": 2000
+    },
+    {
+      "generator": "extractive-span",
+      "context": "hybrid+rerank",
+      "em": 0.1655,
+      "f1": 0.24716566064927423,
+      "refused": 0.0075,
+      "questions": 2000
+    },
+    {
+      "generator": "extractive-span",
+      "context": "标准段落（假设检索全对）",
+      "em": 0.1795,
+      "f1": 0.27091634709825896,
+      "refused": 0.0315,
+      "questions": 2000
+    },
+    {
+      "generator": "extractive-sentence",
+      "context": "标准段落（假设检索全对）",
+      "em": 0.0035,
+      "f1": 0.18923277515287756,
+      "refused": 0.0315,
+      "questions": 2000
+    }
+  ]
+}

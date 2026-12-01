@@ -1,0 +1,103 @@
+{
+  "command": "uv run python -m ragqa.evaluate --sample 2000 --seed 0 --index sentwin --systems bm25,dense,hybrid --skip-answers --name eval-sentwin",
+  "config": {
+    "name": "eval-sentwin",
+    "questions": 2000,
+    "total_questions": 10570,
+    "seed": 0,
+    "offset": 0,
+    "passages": 2067,
+    "index": "sentwin",
+    "chunks": 4651,
+    "embedder": "BAAI/bge-small-en-v1.5",
+    "reranker": null,
+    "bm25": {
+      "k1": 1.0,
+      "b": 0.75
+    },
+    "rrf_k": 1,
+    "fusion_depth": 50,
+    "rerank_depth": 20,
+    "qa_top_k": 5
+  },
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16
+  },
+  "retrieval": {
+    "bm25": {
+      "questions": 2000,
+      "recall@1": 0.756,
+      "recall@1_ci95": [
+        0.7366975181269344,
+        0.774320917661603
+      ],
+      "recall@5": 0.916,
+      "recall@5_ci95": [
+        0.9030309246879455,
+        0.9273740334684277
+      ],
+      "recall@10": 0.951,
+      "recall@10_ci95": [
+        0.9406441560750126,
+        0.9596266038493247
+      ],
+      "mrr@10": 0.8257563492063492,
+      "latency_ms": {
+        "mean": 0.5113386498342152,
+        "p50": 0.4430999979376793,
+        "p95": 1.1397999915061519
+      }
+    },
+    "dense": {
+      "questions": 2000,
+      "recall@1": 0.7315,
+      "recall@1_ci95": [
+        0.7116465576000705,
+        0.7504658169508921
+      ],
+      "recall@5": 0.9105,
+      "recall@5_ci95": [
+        0.8971892551645851,
+        0.9222367912853938
+      ],
+      "recall@10": 0.948,
+      "recall@10_ci95": [
+        0.9373818339707445,
+        0.9569004286591958
+      ],
+      "mrr@10": 0.8097625,
+      "latency_ms": {
+        "mean": 8.709429750044364,
+        "p50": 8.35019999067299,
+        "p95": 10.956600002828054
+      }
+    },
+    "hybrid": {
+      "questions": 2000,
+      "recall@1": 0.793,
+      "recall@1_ci95": [
+        0.7746896988107618,
+        0.8101868702753378
+      ],
+      "recall@5": 0.9515,
+      "recall@5_ci95": [
+        0.9411887933111758,
+        0.960080049495561
+      ],
+      "recall@10": 0.979,
+      "recall@10_ci95": [
+        0.9717368370451611,
+        0.9844265642935475
+      ],
+      "mrr@10": 0.862169246031746,
+      "latency_ms": {
+        "mean": 9.461021299990534,
+        "p50": 9.084499994060025,
+        "p95": 12.144399996032007
+      }
+    }
+  },
+  "answers": []
+}

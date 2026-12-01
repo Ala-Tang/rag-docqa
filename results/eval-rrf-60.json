@@ -1,0 +1,55 @@
+{
+  "command": "uv run python -m ragqa.evaluate --sample 2000 --seed 0 --systems hybrid --rrf-k 60 --skip-answers --name eval-rrf-60",
+  "config": {
+    "name": "eval-rrf-60",
+    "questions": 2000,
+    "total_questions": 10570,
+    "seed": 0,
+    "offset": 0,
+    "passages": 2067,
+    "index": "paragraph",
+    "chunks": 2067,
+    "embedder": "BAAI/bge-small-en-v1.5",
+    "reranker": null,
+    "bm25": {
+      "k1": 1.0,
+      "b": 0.75
+    },
+    "rrf_k": 60,
+    "fusion_depth": 50,
+    "rerank_depth": 20,
+    "qa_top_k": 5
+  },
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16
+  },
+  "retrieval": {
+    "hybrid": {
+      "questions": 2000,
+      "recall@1": 0.7645,
+      "recall@1_ci95": [
+        0.7454075921254767,
+        0.782578252663852
+      ],
+      "recall@5": 0.9445,
+      "recall@5_ci95": [
+        0.9335869764568508,
+        0.9537087059962933
+      ],
+      "recall@10": 0.9765,
+      "recall@10_ci95": [
+        0.9688911197165315,
+        0.9822818672101798
+      ],
+      "mrr@10": 0.8443823412698412,
+      "latency_ms": {
+        "mean": 9.697197099856567,
+        "p50": 9.298799996031448,
+        "p95": 12.667999995755963
+      }
+    }
+  },
+  "answers": []
+}
