@@ -91,3 +91,9 @@ def _f1_single(prediction: str, gold: str) -> float:
 def token_f1(prediction: str, gold_answers: Sequence[str]) -> float:
     """按词计算的 F1，对多个标准答案取最高分。答对一部分也能得分。"""
     return max((_f1_single(prediction, gold) for gold in gold_answers), default=0.0)
+
+
+def contains_answer(prediction: str, gold_answers: Sequence[str]) -> float:
+    """回答（归一化后）里是否包含任一标准答案。用来评整句作答的生成器，EM/F1 会因为句子长而偏低。"""
+    pred = normalize_answer(prediction)
+    return float(bool(pred) and any(normalize_answer(g) and normalize_answer(g) in pred for g in gold_answers))

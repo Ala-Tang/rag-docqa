@@ -1,0 +1,114 @@
+{
+  "command": "uv run python -m ragqa.evaluate --sample 500 --systems hybrid+rerank --claude --name claude-500",
+  "config": {
+    "name": "claude-500",
+    "questions": 500,
+    "total_questions": 10570,
+    "seed": 0,
+    "offset": 0,
+    "passages": 2067,
+    "index": "paragraph",
+    "chunks": 2067,
+    "embedder": "BAAI/bge-small-en-v1.5",
+    "reranker": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "bm25": {
+      "k1": 1.0,
+      "b": 0.75
+    },
+    "rrf_k": 1,
+    "fusion_depth": 50,
+    "rerank_depth": 20,
+    "qa_top_k": 5
+  },
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16
+  },
+  "retrieval": {
+    "hybrid+rerank": {
+      "questions": 500,
+      "recall@1": 0.878,
+      "recall@1_ci95": [
+        0.8463946427702861,
+        0.9038411456203509
+      ],
+      "recall@5": 0.98,
+      "recall@5_ci95": [
+        0.9635794314459021,
+        0.9891009347644306
+      ],
+      "recall@10": 0.988,
+      "recall@10_ci95": [
+        0.9740692922810136,
+        0.9944890800328247
+      ],
+      "mrr@10": 0.9224214285714286,
+      "latency_ms": {
+        "mean": 913.322723998921,
+        "p50": 851.6900999820791,
+        "p95": 1413.5983999585733
+      }
+    }
+  },
+  "answers": [
+    {
+      "generator": "extractive-span",
+      "context": "hybrid+rerank",
+      "em": 0.148,
+      "f1": 0.2306319392482081,
+      "contains": 0.222,
+      "contains_ci95": [
+        0.18776876356796052,
+        0.2604705243352218
+      ],
+      "refused": 0.004,
+      "questions": 500
+    },
+    {
+      "generator": "extractive-span",
+      "context": "标准段落（假设检索全对）",
+      "em": 0.17,
+      "f1": 0.26333329692323504,
+      "contains": 0.26,
+      "contains_ci95": [
+        0.22348508910670623,
+        0.3001747277881274
+      ],
+      "refused": 0.05,
+      "questions": 500
+    },
+    {
+      "generator": "extractive-sentence",
+      "context": "标准段落（假设检索全对）",
+      "em": 0.002,
+      "f1": 0.17858868124534125,
+      "contains": 0.78,
+      "contains_ci95": [
+        0.7416305610182787,
+        0.8140996526044155
+      ],
+      "refused": 0.05,
+      "questions": 500
+    },
+    {
+      "generator": "claude",
+      "context": "hybrid+rerank",
+      "em": 0.0,
+      "f1": 0.2001852758171889,
+      "contains": 0.938,
+      "contains_ci95": [
+        0.9133397667805389,
+        0.9559810673863897
+      ],
+      "refused": 0.02,
+      "questions": 500,
+      "model": "claude-opus-5-5",
+      "usage": {
+        "calls": 500,
+        "input_tokens": 1147510,
+        "output_tokens": 48596
+      }
+    }
+  ]
+}

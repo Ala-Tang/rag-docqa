@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from ragqa import config
 from ragqa.data import Question, load_squad, sample_questions
 from ragqa.generate import ContextPassage, ExtractiveGenerator, Generator
-from ragqa.metrics import exact_match, mean, percentile, recall_at_k, reciprocal_rank, token_f1, wilson_interval
+from ragqa.metrics import contains_answer, exact_match, mean, percentile, recall_at_k, reciprocal_rank, token_f1, wilson_interval
 from ragqa.pipeline import load_pipeline, to_context
 from ragqa.retriever import Hit, Mode, Retriever, unique_pids
 
@@ -89,6 +89,7 @@ def evaluate_answers(
     """EM 和 F1 按 SQuAD 的定义计算。拒答的问题预测为空串，按答错计分。"""
     em: list[float] = []
     f1: list[float] = []
+    hit: list[float] = []
     refused = 0
     for question, passages in zip(questions, contexts):
         answer = generator.generate(question.text, passages)
@@ -96,7 +97,15 @@ def evaluate_answers(
         refused += answer.refused
         em.append(exact_match(prediction, question.answers))
         f1.append(token_f1(prediction, question.answers))
-    return {"em": mean(em), "f1": mean(f1), "refused": refused / len(questions), "questions": len(questions)}
+        hit.append(contains_answer(prediction, question.answers))
+    return {
+        "em": mean(em),
+        "f1": mean(f1),
+        "contains": mean(hit),
+        "contains_ci95": list(wilson_interval(sum(hit), len(questions))),
+        "refused": refused / len(questions),
+        "questions": len(questions),
+    }
 
 
 def render_markdown(report: dict) -> str:
@@ -158,9 +167,10 @@ def main() -> None:
     parser.add_argument("--k1", type=float, help="override BM25 k1 for this run")
     parser.add_argument("--b", type=float, help="override BM25 b for this run")
     parser.add_argument("--rrf-k", type=int, help="override the RRF constant for this run")
+    parser.add_argument("--claude", action="store_true", help="also evaluate the Claude generator (real API calls)")
     args = parser.parse_args()
 
-    names = [name.strip() for name in args.systems.split(",") if name.strip()]
+    names =[name.strip() for name in args.systems.split(",") if name.strip()]
     unknown = [name for name in names if name not in SYSTEMS]
     if unknown:
         raise SystemExit(f"unknown systems: {unknown}")
@@ -240,8 +250,20 @@ def main() -> None:
         report["answers"].append(
             {"generator": sentence.name, "context": "标准段落（假设检索全对）", **evaluate_answers(sentence, questions, gold)}
         )
+        if args.claude:
+            # 真实调用 Claude：只在最后一个系统的检索结果上跑，并记下用量，方便算钱。
+            from ragqa.llm import ClaudeGenerator
+
+            claude = ClaudeGenerator()
+            name = names[-1]
+            contexts = [to_context(run.hits[: args.qa_top_k]) for run in all_runs[name]]
+            row = {"generator": "claude", "context": name, **evaluate_answers(claude, questions, contexts)}
+            row["model"] = claude.model
+            row["usage"] = dict(claude.usage)
+            report["answers"].append(row)
+            print(f"claude usage: {claude.usage}")
         for row in report["answers"]:
-            print(f"{row['generator']:20} {row['context']:16} EM={row['em']:.3f} F1={row['f1']:.3f} refused={row['refused']:.3f}")
+            print(f"{row['generator']:20} {row['context']:16} EM={row['em']:.3f} F1={row['f1']:.3f} contains={row['contains']:.3f} refused={row['refused']:.3f}")
 
     config.RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     (config.RESULTS_DIR / f"{args.name}.json").write_text(

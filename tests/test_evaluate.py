@@ -84,7 +84,17 @@ def test_refusals_count_as_wrong_answers():
             return refusal(self.name)
 
     result = evaluate_answers(AlwaysRefuses(), QUESTIONS, [[], [], []])
-    assert result == {"em": 0.0, "f1": 0.0, "refused": 1.0, "questions": 3}
+    ci = result.pop("contains_ci95")
+    assert result == {"em": 0.0, "f1": 0.0, "contains": 0.0, "refused": 1.0, "questions": 3}
+    assert ci[0] == 0.0
+
+
+def test_full_sentence_answer_counts_as_contained():
+    from ragqa.metrics import contains_answer
+
+    assert contains_answer("Tesla had an older brother named Dane [1].", ["Dane"]) == 1.0
+    assert contains_answer("No idea.", ["Dane"]) == 0.0
+    assert contains_answer("", ["Dane"]) == 0.0
 
 
 def test_partial_answers_get_partial_f1():
