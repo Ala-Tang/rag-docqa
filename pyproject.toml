@@ -1,0 +1,26 @@
+[project]
+name = "rag-docqa"
+version = "0.1.0"
+description = "Retrieval-augmented question answering over SQuAD paragraphs, with a measured retrieval evaluation"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.15.0",
+    "fastapi>=0.165.0",
+    "fastembed>=0.9.1",
+    "numpy>=2.5.5",
+    "pydantic>=2.14.4",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "integration: needs the real SQuAD file or the downloaded models; skipped when they are missing",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]

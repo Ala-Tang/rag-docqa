@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# 每个问题的检索明细可以用 evaluate 重新生成，只保留主评测的那一份（error_analysis 要读它）。
+results/*.questions.jsonl
+!results/eval.questions.jsonl
+docs/INTERVIEW.md
