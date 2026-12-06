@@ -1,0 +1,194 @@
+{
+  "command": "uv run --env-file .env python -m ragqa.eval_conversation --topic-shift",
+  "config": {
+    "data": "data/conversations/squad_conv.jsonl",
+    "conversations": 150,
+    "follow_ups": 216,
+    "system": "hybrid+rerank",
+    "passages": 2067,
+    "rewrite_model": "claude-haiku-5-5",
+    "rewrite_effort": "low",
+    "concat": "最近 3 轮的问题和标准答案 + 追问",
+    "mode": "topic_shift"
+  },
+  "retrieval": {
+    "raw": {
+      "questions": 216,
+      "recall@1": 0.8796296296296297,
+      "recall@1_ci95": [
+        0.8294731892069707,
+        0.9165184702423783
+      ],
+      "recall@5": 0.9675925925925926,
+      "recall@5_ci95": [
+        0.9346283209697888,
+        0.9842150644495313
+      ],
+      "recall@10": 0.9814814814814815,
+      "recall@10_ci95": [
+        0.9533601149657861,
+        0.9927756482382665
+      ],
+      "mrr@10": 0.9147817460317461,
+      "latency_ms": {
+        "mean": 1245.5658606486395,
+        "p50": 988.9629000099376,
+        "p95": 2561.9565999950282
+      }
+    },
+    "history": {
+      "questions": 216,
+      "recall@1": 0.0,
+      "recall@1_ci95": [
+        1.734723475976807e-18,
+        0.017474399749637923
+      ],
+      "recall@5": 0.0,
+      "recall@5_ci95": [
+        1.734723475976807e-18,
+        0.017474399749637923
+      ],
+      "recall@10": 0.004629629629629629,
+      "recall@10_ci95": [
+        0.0008176902813987127,
+        0.025754168729816635
+      ],
+      "mrr@10": 0.000462962962962963,
+      "latency_ms": {
+        "mean": 821.8372324066607,
+        "p50": 768.18730001105,
+        "p95": 1223.5055000055581
+      }
+    },
+    "concat": {
+      "questions": 216,
+      "recall@1": 0.05555555555555555,
+      "recall@1_ci95": [
+        0.032062019091788845,
+        0.0945818917967782
+      ],
+      "recall@5": 0.3472222222222222,
+      "recall@5_ci95": [
+        0.28690099896637206,
+        0.4128828454015729
+      ],
+      "recall@10": 0.47685185185185186,
+      "recall@10_ci95": [
+        0.41123059829592257,
+        0.5432821053961904
+      ],
+      "mrr@10": 0.18652814520870076,
+      "latency_ms": {
+        "mean": 2134.920924999514,
+        "p50": 2052.2968000150286,
+        "p95": 3516.033299965784
+      }
+    },
+    "rewrite": {
+      "questions": 216,
+      "recall@1": 0.8703703703703703,
+      "recall@1_ci95": [
+        0.8190268904617041,
+        0.90876985046449
+      ],
+      "recall@5": 0.9537037037037037,
+      "recall@5_ci95": [
+        0.9168894753834482,
+        0.9746615322511396
+      ],
+      "recall@10": 0.9768518518518519,
+      "recall@10_ci95": [
+        0.9469652554392134,
+        0.9900730485032616
+      ],
+      "mrr@10": 0.9054122574955907,
+      "latency_ms": {
+        "mean": 1910.3326254639628,
+        "p50": 1857.0832000114024,
+        "p95": 2803.523800044786
+      }
+    },
+    "gold": {
+      "questions": 216,
+      "recall@1": 0.8796296296296297,
+      "recall@1_ci95": [
+        0.8294731892069707,
+        0.9165184702423783
+      ],
+      "recall@5": 0.9675925925925926,
+      "recall@5_ci95": [
+        0.9346283209697888,
+        0.9842150644495313
+      ],
+      "recall@10": 0.9814814814814815,
+      "recall@10_ci95": [
+        0.9533601149657861,
+        0.9927756482382665
+      ],
+      "mrr@10": 0.9147817460317461,
+      "latency_ms": {
+        "mean": 1245.5658606486395,
+        "p50": 988.9629000099376,
+        "p95": 2561.9565999950282
+      }
+    }
+  },
+  "paired_vs_raw_r1": {
+    "history": {
+      "wins": 0,
+      "losses": 190
+    },
+    "concat": {
+      "wins": 0,
+      "losses": 178
+    },
+    "rewrite": {
+      "wins": 0,
+      "losses": 2
+    },
+    "gold": {
+      "wins": 0,
+      "losses": 0
+    }
+  },
+  "rewrite": {
+    "usage": {
+      "calls": 216,
+      "input_tokens": 157486,
+      "output_tokens": 6270
+    },
+    "estimated_cost_usd": 0.018883599999999997,
+    "failures": {},
+    "similarity_to_gold": {
+      "exact": 0.8842592592592593,
+      "token_f1": 0.980396255856302
+    }
+  },
+  "examples": {
+    "good": [],
+    "bad": [
+      {
+        "history": [
+          [
+            "New techniques of building construction are being researched, made possible by advances in what?",
+            "3D printing technology"
+          ],
+          [
+            "In what amount of time is building printing making it possible to flexibly construct small commercial buildings and private habitations?",
+            "around 20 hours"
+          ]
+        ],
+        "follow_up": "What is the throat called?",
+        "rewrite": "In the context of 3D printing building construction, what is the throat called?",
+        "gold": "What is the throat called?",
+        "rank_of_gold_passage": {
+          "raw": 1,
+          "history": null,
+          "concat": null,
+          "rewrite": 7,
+          "gold": 1
+        }
+      }
+    ]
+  }
+}

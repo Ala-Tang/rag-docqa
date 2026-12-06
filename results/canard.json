@@ -1,0 +1,777 @@
+{
+  "command": "uv run --with pyarrow --env-file .env python -m ragqa.eval_canard --rerank-sample 0 --max-new-calls 0",
+  "config": {
+    "turns": 5571,
+    "dialogs": 771,
+    "sample_size": 1000,
+    "rerank_size": 0,
+    "seed": 0,
+    "rewrite_model": "claude-haiku-5-5",
+    "rewrite_effort": "low",
+    "corpus": {
+      "embedder": "BAAI/bge-small-en-v1.5",
+      "chunking": "paragraph",
+      "source": "CANARD wiki test",
+      "gold_sections": 771,
+      "pages": 608,
+      "distractor_blocks": 13478,
+      "wiki_paragraphs_kept": 42074,
+      "wiki_paragraphs_dropped_as_gold_overlap": 2884,
+      "target_words": 300,
+      "chunks": 14249,
+      "dim": 384,
+      "fingerprint": "00fffd4a806d99cbfc0f77df737fa0de0430132c6fe64ed754a51acf7a8d13d3"
+    },
+    "substantial_f1": 0.6,
+    "concat_history_turns": 3
+  },
+  "sample_hybrid": {
+    "all": {
+      "raw": {
+        "questions": 1000,
+        "recall@1": 0.088,
+        "recall@1_ci95": [
+          0.07198073098543067,
+          0.10717263344975514
+        ],
+        "recall@5": 0.164,
+        "recall@5_ci95": [
+          0.1423438135383711,
+          0.18822786231168337
+        ],
+        "mrr@10": 0.11860238095238096
+      },
+      "concat": {
+        "questions": 1000,
+        "recall@1": 0.844,
+        "recall@1_ci95": [
+          0.8201980443506668,
+          0.8651690494218965
+        ],
+        "recall@5": 0.991,
+        "recall@5_ci95": [
+          0.982983992177176,
+          0.9952579934109885
+        ],
+        "mrr@10": 0.908463492063492
+      },
+      "concat_q": {
+        "questions": 1000,
+        "recall@1": 0.516,
+        "recall@1_ci95": [
+          0.48502358387647304,
+          0.5468539553687625
+        ],
+        "recall@5": 0.877,
+        "recall@5_ci95": [
+          0.8551883398130525,
+          0.8959261786528091
+        ],
+        "mrr@10": 0.6638142857142857
+      },
+      "title": {
+        "questions": 1000,
+        "recall@1": 0.171,
+        "recall@1_ci95": [
+          0.1489334730570256,
+          0.1955846262128194
+        ],
+        "recall@5": 0.518,
+        "recall@5_ci95": [
+          0.48702012301568326,
+          0.5488421086352068
+        ],
+        "mrr@10": 0.32270952380952383
+      },
+      "topic": {
+        "questions": 1000,
+        "recall@1": 0.396,
+        "recall@1_ci95": [
+          0.3661409104573763,
+          0.426655084448593
+        ],
+        "recall@5": 0.832,
+        "recall@5_ci95": [
+          0.8075665073343211,
+          0.8538924320043156
+        ],
+        "mrr@10": 0.5689238095238095
+      },
+      "haiku": {
+        "questions": 1000,
+        "recall@1": 0.428,
+        "recall@1_ci95": [
+          0.3976657029058284,
+          0.4588853704906119
+        ],
+        "recall@5": 0.813,
+        "recall@5_ci95": [
+          0.787651777226964,
+          0.8359525842579556
+        ],
+        "mrr@10": 0.5865801587301587
+      },
+      "human": {
+        "questions": 1000,
+        "recall@1": 0.381,
+        "recall@1_ci95": [
+          0.351409780190574,
+          0.4115010216729871
+        ],
+        "recall@5": 0.697,
+        "recall@5_ci95": [
+          0.6678071329400123,
+          0.7246850690169498
+        ],
+        "mrr@10": 0.5143698412698412
+      }
+    },
+    "substantial": {
+      "raw": {
+        "questions": 258,
+        "recall@1": 0.011627906976744186,
+        "recall@1_ci95": [
+          0.003962199000876437,
+          0.033623883577292964
+        ],
+        "recall@5": 0.04263565891472868,
+        "recall@5_ci95": [
+          0.023970981394562628,
+          0.0747207467341992
+        ],
+        "mrr@10": 0.020644149132521224
+      },
+      "concat": {
+        "questions": 258,
+        "recall@1": 0.8604651162790697,
+        "recall@1_ci95": [
+          0.8128741202228044,
+          0.8974790093028325
+        ],
+        "recall@5": 0.9883720930232558,
+        "recall@5_ci95": [
+          0.966376116422707,
+          0.9960378009991236
+        ],
+        "mrr@10": 0.9167466469792052
+      },
+      "concat_q": {
+        "questions": 258,
+        "recall@1": 0.5155038759689923,
+        "recall@1_ci95": [
+          0.4547421935298648,
+          0.5758106292454315
+        ],
+        "recall@5": 0.8294573643410853,
+        "recall@5_ci95": [
+          0.7788115405734216,
+          0.8704359434016232
+        ],
+        "mrr@10": 0.649423218899963
+      },
+      "title": {
+        "questions": 258,
+        "recall@1": 0.07364341085271318,
+        "recall@1_ci95": [
+          0.047649396647945395,
+          0.11214797703140886
+        ],
+        "recall@5": 0.38372093023255816,
+        "recall@5_ci95": [
+          0.32649978601519103,
+          0.44435404317008753
+        ],
+        "mrr@10": 0.21252768549280177
+      },
+      "topic": {
+        "questions": 258,
+        "recall@1": 0.36046511627906974,
+        "recall@1_ci95": [
+          0.3043194789680256,
+          0.4207051160543086
+        ],
+        "recall@5": 0.7945736434108527,
+        "recall@5_ci95": [
+          0.7411249578845405,
+          0.8393786748460876
+        ],
+        "mrr@10": 0.5376799557032115
+      },
+      "haiku": {
+        "questions": 258,
+        "recall@1": 0.5232558139534884,
+        "recall@1_ci95": [
+          0.46241628670366214,
+          0.5834129474592824
+        ],
+        "recall@5": 0.8914728682170543,
+        "recall@5_ci95": [
+          0.8476185348902148,
+          0.9238402401860146
+        ],
+        "mrr@10": 0.6702688568967639
+      },
+      "human": {
+        "questions": 258,
+        "recall@1": 0.5426356589147286,
+        "recall@1_ci95": [
+          0.48166456082729414,
+          0.6023557018047706
+        ],
+        "recall@5": 0.8643410852713178,
+        "recall@5_ci95": [
+          0.8171760000823587,
+          0.9008153351371022
+        ],
+        "mrr@10": 0.6804878799064846
+      }
+    }
+  },
+  "sample_rerank": null,
+  "full_hybrid": {
+    "all": {
+      "raw": {
+        "questions": 5571,
+        "recall@1": 0.09190450547478012,
+        "recall@1_ci95": [
+          0.08459693540318662,
+          0.09977450933884875
+        ],
+        "recall@5": 0.18757853168192426,
+        "recall@5_ci95": [
+          0.1775439611129852,
+          0.19804367890175534
+        ],
+        "mrr@10": 0.1302002575696706
+      },
+      "concat": {
+        "questions": 5571,
+        "recall@1": 0.7881888350385927,
+        "recall@1_ci95": [
+          0.7772626150567071,
+          0.7987178755818071
+        ],
+        "recall@5": 0.9608687847783163,
+        "recall@5_ci95": [
+          0.9554511200693437,
+          0.9656512839881993
+        ],
+        "mrr@10": 0.8626163551042387
+      },
+      "concat_q": {
+        "questions": 5571,
+        "recall@1": 0.5108598097289535,
+        "recall@1_ci95": [
+          0.49773010313693,
+          0.5239745494221669
+        ],
+        "recall@5": 0.871836295099623,
+        "recall@5_ci95": [
+          0.8628014719320406,
+          0.8803586565996829
+        ],
+        "mrr@10": 0.658015146464258
+      },
+      "title": {
+        "questions": 5571,
+        "recall@1": 0.1913480524142883,
+        "recall@1_ci95": [
+          0.1812325404452204,
+          0.20188894591234713
+        ],
+        "recall@5": 0.5521450367977024,
+        "recall@5_ci95": [
+          0.5390553105359152,
+          0.5651628972065256
+        ],
+        "mrr@10": 0.34438916953725784
+      },
+      "topic": {
+        "questions": 5571,
+        "recall@1": 0.40226171243941844,
+        "recall@1_ci95": [
+          0.38945677878268053,
+          0.4152013481854471
+        ],
+        "recall@5": 0.8201400107700593,
+        "recall@5_ci95": [
+          0.8098348883637397,
+          0.8300039188949276
+        ],
+        "mrr@10": 0.570678015117972
+      },
+      "human": {
+        "questions": 5571,
+        "recall@1": 0.3713875426314845,
+        "recall@1_ci95": [
+          0.35879218846227146,
+          0.3841601494122253
+        ],
+        "recall@5": 0.6996948483216657,
+        "recall@5_ci95": [
+          0.6875234077918053,
+          0.7115910710841504
+        ],
+        "mrr@10": 0.5075761525815377
+      }
+    },
+    "first": {
+      "raw": {
+        "questions": 771,
+        "recall@1": 0.1867704280155642,
+        "recall@1_ci95": [
+          0.1608378352990032,
+          0.21580895289615826
+        ],
+        "recall@5": 0.36186770428015563,
+        "recall@5_ci95": [
+          0.32870955523096446,
+          0.3963955501221813
+        ],
+        "mrr@10": 0.2607106828896712
+      },
+      "concat": {
+        "questions": 771,
+        "recall@1": 0.3553826199740597,
+        "recall@1_ci95": [
+          0.3223905354821693,
+          0.38980870627253267
+        ],
+        "recall@5": 0.7821011673151751,
+        "recall@5_ci95": [
+          0.7516013473913132,
+          0.8098037191409948
+        ],
+        "mrr@10": 0.5275070512424598
+      },
+      "concat_q": {
+        "questions": 771,
+        "recall@1": 0.3553826199740597,
+        "recall@1_ci95": [
+          0.3223905354821693,
+          0.38980870627253267
+        ],
+        "recall@5": 0.7821011673151751,
+        "recall@5_ci95": [
+          0.7516013473913132,
+          0.8098037191409948
+        ],
+        "mrr@10": 0.5275070512424598
+      },
+      "title": {
+        "questions": 771,
+        "recall@1": 0.24254215304798962,
+        "recall@1_ci95": [
+          0.2136114024213614,
+          0.27402581272041726
+        ],
+        "recall@5": 0.6459143968871596,
+        "recall@5_ci95": [
+          0.6115094655768966,
+          0.6788724653880903
+        ],
+        "mrr@10": 0.4076112243427419
+      },
+      "topic": {
+        "questions": 771,
+        "recall@1": 0.3553826199740597,
+        "recall@1_ci95": [
+          0.3223905354821693,
+          0.38980870627253267
+        ],
+        "recall@5": 0.7821011673151751,
+        "recall@5_ci95": [
+          0.7516013473913132,
+          0.8098037191409948
+        ],
+        "mrr@10": 0.5275070512424598
+      },
+      "human": {
+        "questions": 771,
+        "recall@1": 0.25551232166018156,
+        "recall@1_ci95": [
+          0.22599024225214936,
+          0.28745870008651697
+        ],
+        "recall@5": 0.6018158236057068,
+        "recall@5_ci95": [
+          0.5668387519218672,
+          0.6357833065737015
+        ],
+        "mrr@10": 0.3979638894035781
+      }
+    },
+    "later": {
+      "raw": {
+        "questions": 4800,
+        "recall@1": 0.07666666666666666,
+        "recall@1_ci95": [
+          0.0694736692490211,
+          0.08453673775523982
+        ],
+        "recall@5": 0.15958333333333333,
+        "recall@5_ci95": [
+          0.14949572775219847,
+          0.1702153967778027
+        ],
+        "mrr@10": 0.1092370205026455
+      },
+      "concat": {
+        "questions": 4800,
+        "recall@1": 0.8577083333333333,
+        "recall@1_ci95": [
+          0.8475389470968185,
+          0.8673056056461362
+        ],
+        "recall@5": 0.9895833333333334,
+        "recall@5_ci95": [
+          0.9862941191827321,
+          0.9920895144491513
+        ],
+        "mrr@10": 0.916443287037037
+      },
+      "concat_q": {
+        "questions": 4800,
+        "recall@1": 0.5358333333333334,
+        "recall@1_ci95": [
+          0.5217015815157103,
+          0.5499077737969212
+        ],
+        "recall@5": 0.88625,
+        "recall@5_ci95": [
+          0.8769570636768559,
+          0.8949251732395321
+        ],
+        "mrr@10": 0.6789780092592592
+      },
+      "title": {
+        "questions": 4800,
+        "recall@1": 0.183125,
+        "recall@1_ci95": [
+          0.17243808641625621,
+          0.1943187192202994
+        ],
+        "recall@5": 0.5370833333333334,
+        "recall@5_ci95": [
+          0.5229531642076752,
+          0.551154191871676
+        ],
+        "mrr@10": 0.334234126984127
+      },
+      "topic": {
+        "questions": 4800,
+        "recall@1": 0.40979166666666667,
+        "recall@1_ci95": [
+          0.39595621806115683,
+          0.4237713932739046
+        ],
+        "recall@5": 0.82625,
+        "recall@5_ci95": [
+          0.8152712275823761,
+          0.8367069725314662
+        ],
+        "mrr@10": 0.5776123511904762
+      },
+      "human": {
+        "questions": 4800,
+        "recall@1": 0.39,
+        "recall@1_ci95": [
+          0.376294678874562,
+          0.4038812536541042
+        ],
+        "recall@5": 0.7154166666666667,
+        "recall@5_ci95": [
+          0.7024833742259391,
+          0.7280054245720897
+        ],
+        "mrr@10": 0.5251826223544973
+      }
+    },
+    "substantial": {
+      "raw": {
+        "questions": 1389,
+        "recall@1": 0.02591792656587473,
+        "recall@1_ci95": [
+          0.018779115244182312,
+          0.03567187186016609
+        ],
+        "recall@5": 0.051115910727141826,
+        "recall@5_ci95": [
+          0.04072172790757576,
+          0.06398623026943445
+        ],
+        "mrr@10": 0.03653479150239409
+      },
+      "concat": {
+        "questions": 1389,
+        "recall@1": 0.8740100791936645,
+        "recall@1_ci95": [
+          0.8555206687683788,
+          0.8904363732958444
+        ],
+        "recall@5": 0.9870410367170627,
+        "recall@5_ci95": [
+          0.9796081095144733,
+          0.9917873456471187
+        ],
+        "mrr@10": 0.9237286731347207
+      },
+      "concat_q": {
+        "questions": 1389,
+        "recall@1": 0.5305975521958244,
+        "recall@1_ci95": [
+          0.5043034185215439,
+          0.5567229034952598
+        ],
+        "recall@5": 0.8725701943844493,
+        "recall@5_ci95": [
+          0.8540002770651269,
+          0.8890849380806585
+        ],
+        "mrr@10": 0.6702232392837144
+      },
+      "title": {
+        "questions": 1389,
+        "recall@1": 0.1216702663786897,
+        "recall@1_ci95": [
+          0.10551379924326662,
+          0.13991367793719667
+        ],
+        "recall@5": 0.44852411807055437,
+        "recall@5_ci95": [
+          0.4225464178653045,
+          0.4747857698005434
+        ],
+        "mrr@10": 0.2633015073079868
+      },
+      "topic": {
+        "questions": 1389,
+        "recall@1": 0.4103671706263499,
+        "recall@1_ci95": [
+          0.38477975843725093,
+          0.4364490158899949
+        ],
+        "recall@5": 0.8128149748020158,
+        "recall@5_ci95": [
+          0.7914490080637452,
+          0.8324553899668706
+        ],
+        "mrr@10": 0.5730955809249546
+      },
+      "human": {
+        "questions": 1389,
+        "recall@1": 0.5435565154787617,
+        "recall@1_ci95": [
+          0.5172771106384012,
+          0.5695956536443428
+        ],
+        "recall@5": 0.8668106551475881,
+        "recall@5_ci95": [
+          0.8479258922950955,
+          0.8836720151769385
+        ],
+        "mrr@10": 0.6773755242437748
+      }
+    }
+  },
+  "rewrite": {
+    "quality": {
+      "raw": {
+        "token_f1": 0.694055793859663,
+        "rouge_l": 0.6921672747178766,
+        "exact": 0.087
+      },
+      "title": {
+        "token_f1": 0.7272427702974948,
+        "rouge_l": 0.6245399068563057,
+        "exact": 0.0
+      },
+      "topic": {
+        "token_f1": 0.649322573362617,
+        "rouge_l": 0.5355178932862129,
+        "exact": 0.0
+      },
+      "concat_q": {
+        "token_f1": 0.39640753242612464,
+        "rouge_l": 0.32070641877165046,
+        "exact": 0.0
+      },
+      "concat": {
+        "token_f1": 0.2715038784407459,
+        "rouge_l": 0.21598290505312404,
+        "exact": 0.0
+      },
+      "haiku": {
+        "token_f1": 0.7078687735224998,
+        "rouge_l": 0.6759433763073452,
+        "exact": 0.136
+      }
+    },
+    "failures": {},
+    "usage_total": {
+      "calls": 1000,
+      "input_tokens": 837776,
+      "output_tokens": 37881,
+      "model": "claude-haiku-5-5",
+      "estimated_cost_usd": 0.1027181
+    }
+  },
+  "examples": {
+    "good": [
+      {
+        "topic": "Anna Politkovskaya — The murder remains unsolved, 2016",
+        "last_turn": [
+          "Did they have any clues?",
+          "probably FSB) are known to have targeted the webmail account of the murdered Russian journalist Anna Politkovskaya."
+        ],
+        "question": "How did they target her email?",
+        "haiku": "How did they target Anna Politkovskaya's webmail account?",
+        "human": "How did FSB target the murdered journalist Anna Politkovskaya's email?",
+        "ranks": {
+          "raw": null,
+          "concat": 1,
+          "concat_q": 1,
+          "title": 4,
+          "topic": 1,
+          "haiku": 1,
+          "human": 2
+        }
+      },
+      {
+        "topic": "Anna Politkovskaya — The murder remains unsolved, 2016",
+        "last_turn": [
+          "How did they target her email?",
+          "On 5 December 2005, RFIS initiated an attack against the account annapolitovskaya@US Provider1, by deploying malicious software"
+        ],
+        "question": "Did they get into trouble for that?",
+        "haiku": "Did the people or agency responsible for targeting Anna Politkovskaya's email account in December 2005 get into trouble for that?",
+        "human": "Did FSB get into trouble for attacking the email account of Anna Politkovskaya's?",
+        "ranks": {
+          "raw": null,
+          "concat": 1,
+          "concat_q": 1,
+          "title": 10,
+          "topic": 3,
+          "haiku": 1,
+          "human": 3
+        }
+      },
+      {
+        "topic": "Anna Politkovskaya — The murder remains unsolved, 2016",
+        "last_turn": [
+          "Did they get into trouble for that?",
+          "I don't know."
+        ],
+        "question": "Did they have any murder suspects?",
+        "haiku": "Did investigators have any murder suspects in the 2006 murder of Russian journalist Anna Politkovskaya?",
+        "human": "Did FSB have any Anna Politkovskaya's murder suspects?",
+        "ranks": {
+          "raw": null,
+          "concat": 1,
+          "concat_q": 2,
+          "title": 7,
+          "topic": 5,
+          "haiku": 1,
+          "human": 4
+        }
+      },
+      {
+        "topic": "Superstar Billy Graham — Return to WWWF (1977-1981)",
+        "last_turn": [
+          "What happened after he defeated Bruno?",
+          "Graham held the title for nine and a half months."
+        ],
+        "question": "Who took the title after?",
+        "haiku": "Who took the WWWF Heavyweight Championship from Billy Graham after he held the title for nine and a half months in 1977-1981?",
+        "human": "Who took the title after Superstar Billy Graham?",
+        "ranks": {
+          "raw": null,
+          "concat": 1,
+          "concat_q": 3,
+          "title": 8,
+          "topic": 3,
+          "haiku": 1,
+          "human": 9
+        }
+      }
+    ],
+    "bad": [
+      {
+        "topic": "John Dewey — A teacher's knowledge",
+        "last_turn": [
+          "In what year did he write about his teaching philosophy?",
+          "I don't know."
+        ],
+        "question": "Is there anything else significant in the article about a teacher's knowledge?",
+        "haiku": "Is there anything else significant in the article about a teacher's knowledge by John Dewey?",
+        "human": "Other than John Dewey's passion about teaching, is there anything else significant in the article about a teacher's knowledge?",
+        "ranks": {
+          "raw": 2,
+          "concat": 1,
+          "concat_q": 3,
+          "title": 7,
+          "topic": 5,
+          "haiku": 6,
+          "human": 1
+        }
+      },
+      {
+        "topic": "Joe McCarthy (manager) — Coaching style",
+        "last_turn": [
+          "did he have any troubles or conflicts?",
+          "Ruth and McCarthy's relationship was lukewarm at best, and chilled considerably in 1934 when Ruth began openly campaigning to become manager."
+        ],
+        "question": "what else was special about his coaching style?",
+        "haiku": "What else was special about Joe McCarthy's coaching style as a baseball manager?",
+        "human": "Besides McCarthy's low-key approach, what else was special about the coaching style?",
+        "ranks": {
+          "raw": null,
+          "concat": 1,
+          "concat_q": 5,
+          "title": 4,
+          "topic": 4,
+          "haiku": 6,
+          "human": 1
+        }
+      },
+      {
+        "topic": "Revolver (Beatles album) — Background",
+        "last_turn": [
+          "what is the most important fact stated in this article?",
+          "Music journalist Carol Clerk describes Revolver as having been \"decisively informed by acid\", following John Lennon and George Harrison's continued experimentation with the drug LSD"
+        ],
+        "question": "Are there any other interesting aspects about this article?",
+        "haiku": "Are there any other interesting aspects about the Revolver (Beatles album) article?",
+        "human": "Are there any other interesting aspects about this article about the Beatles album Revolver other than music journalist Carol Clerk's description of the album as having been \"decisively informed by acid\", following John Lennon and George Harrison's continued experimentation with the drug LSD?",
+        "ranks": {
+          "raw": null,
+          "concat": 1,
+          "concat_q": null,
+          "title": 10,
+          "topic": 10,
+          "haiku": 9,
+          "human": 1
+        }
+      },
+      {
+        "topic": "Robert Rauschenberg — Exhibitions",
+        "last_turn": [
+          "Has any of his art gone up for sale?",
+          "I don't know."
+        ],
+        "question": "Has he worked with any other artists?",
+        "haiku": "Did Robert Rauschenberg work with any other artists?",
+        "human": "Has Robert Rauschenberg worked with any other artists besides National Collection of Fine Arts?",
+        "ranks": {
+          "raw": null,
+          "concat": 2,
+          "concat_q": 1,
+          "title": 9,
+          "topic": 1,
+          "haiku": 8,
+          "human": 1
+        }
+      }
+    ]
+  }
+}

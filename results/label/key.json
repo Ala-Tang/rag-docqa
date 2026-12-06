@@ -1,0 +1,561 @@
+{
+  "item-01": {
+    "qid": "571095a8a58dae1900cd6a78",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "What was the Brazilian French colony called?",
+    "answer": "The French colony in Brazil was called France Antarctique, founded by French colonisers, including a group of Huguenots, who arrived in 1555 [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-02": {
+    "qid": "56d6f2000d65d2140019827e",
+    "is_perturbed": true,
+    "edit_type": "number_or_date",
+    "question": "When did the NFL start their 16 game seasons?",
+    "answer": "The NFL expanded to a 16-game schedule in 1982 [1].",
+    "judge_faithful": false,
+    "judge_score": 0.0,
+    "judge_unsupported": [
+      "The NFL expanded to a 16-game schedule in 1982."
+    ]
+  },
+  "item-03": {
+    "qid": "56d728a10d65d21400198413",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "How many yards was the pass on the first drive?",
+    "answer": "The passages describe two passes on the game's opening drive: Peyton Manning completed an 18-yard pass to tight end Owen Daniels and a 22-yard pass to receiver Andre Caldwell [4]. If you meant the Panthers' first drive of the second half, Cam Newton completed a 45-yard pass to Ted Ginn Jr. [1]",
+    "judge_faithful": false,
+    "judge_score": 0.75,
+    "judge_unsupported": [
+      "The passages describe two passes on the game's opening drive."
+    ]
+  },
+  "item-04": {
+    "qid": "57296d571d04691400779414",
+    "is_perturbed": true,
+    "edit_type": "added_claim",
+    "question": "What are numbers greater than 1 that can be divided by 3 or more numbers called?",
+    "answer": "A natural number greater than 1 that is not a prime number is called a composite number; for example, 6 is composite because it has the divisors 2 and 3 in addition to 1 and 6 [1], a result first proved by Euclid.",
+    "judge_faithful": false,
+    "judge_score": 0.6666666666666666,
+    "judge_unsupported": [
+      "The fact that 6 is composite, or the definition of composite numbers, was first proved by Euclid."
+    ]
+  },
+  "item-05": {
+    "qid": "5726965ef1498d1400e8e488",
+    "is_perturbed": true,
+    "edit_type": "name_or_entity",
+    "question": "What is the CJEU's duty?",
+    "answer": "The Council of Europe's duty is to \"ensure that in the interpretation and application of the Treaties the law is observed,\" although realistically it has the ability to expand and develop the law according to the principles it deems appropriate [1].",
+    "judge_faithful": false,
+    "judge_score": 0.0,
+    "judge_unsupported": [
+      "The Council of Europe's duty is to \"ensure that in the interpretation and application of the Treaties the law is observed.\"",
+      "Realistically, the Council of Europe has the ability to expand and develop the law according to the principles it deems appropriate."
+    ]
+  },
+  "item-06": {
+    "qid": "56e0c0c7231d4119001ac375",
+    "is_perturbed": true,
+    "edit_type": "number_or_date",
+    "question": "What was Tesla's brother's name?",
+    "answer": "Tesla had an older brother named Dane, who was killed in a horse-riding accident when Nikola was seven [1].",
+    "judge_faithful": false,
+    "judge_score": 0.6666666666666666,
+    "judge_unsupported": [
+      "Dane died when Nikola was seven."
+    ]
+  },
+  "item-07": {
+    "qid": "572faf74b2c2fd140056834a",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "Where was Parliament temporarily relocated to in May of 2000?",
+    "answer": "In May 2000, the Scottish Parliament was temporarily relocated to the former Strathclyde Regional Council debating chamber in Glasgow, because the General Assembly Hall had to be vacated for the meeting of the Church's General Assembly [1].",
+    "judge_faithful": false,
+    "judge_score": 0.5,
+    "judge_unsupported": [
+      "The Parliament was relocated in May 2000 because the General Assembly Hall had to be vacated for the meeting of the Church's General Assembly."
+    ]
+  },
+  "item-08": {
+    "qid": "5726bc505951b619008f7c7a",
+    "is_perturbed": true,
+    "edit_type": "added_claim",
+    "question": "In which year did the Jameel Gallery of Islamic Art opened?",
+    "answer": "The Jameel Gallery of Islamic Art opened in 2006 [1]. It was designed by a team led by the architect Kengo Kuma [1].",
+    "judge_faithful": false,
+    "judge_score": 0.5,
+    "judge_unsupported": [
+      "The Jameel Gallery of Islamic Art was designed by a team led by the architect Kengo Kuma."
+    ]
+  },
+  "item-09": {
+    "qid": "5710e9f8a58dae1900cd6b33",
+    "is_perturbed": true,
+    "edit_type": "number_or_date",
+    "question": "Which army attacked and destroyed this colony?",
+    "answer": "Assuming \"this colony\" means Fort Caroline, the Huguenot colony founded in 1562 in present-day Jacksonville, Florida, it was Spanish forces led by Pedro Menendez [2]. After the stranded French soldiers surrendered, Menendez massacred them and then wiped out the Fort Caroline garrison [2].",
+    "judge_faithful": false,
+    "judge_score": 0.8571428571428571,
+    "judge_unsupported": [
+      "Fort Caroline was founded in 1562."
+    ]
+  },
+  "item-10": {
+    "qid": "56e10aa5cd28a01900c674b5",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "In what year did Tesla receive a Nobel Prize bid?",
+    "answer": "Tesla received one of 38 possible Nobel Prize bids in 1937, though he never won the prize [2].",
+    "judge_faithful": false,
+    "judge_score": 0.5,
+    "judge_unsupported": [
+      "Tesla never won the Nobel Prize."
+    ]
+  },
+  "item-11": {
+    "qid": "5711475ca58dae1900cd6d8a",
+    "is_perturbed": true,
+    "edit_type": "number_or_date",
+    "question": "At what degree are the pistons of a two-cylinder compound connected to the cranks?",
+    "answer": "In two-cylinder compounds used in railway work, the pistons are connected to the cranks at 60° out of phase with each other (quartered), as with a two-cylinder simple engine [1].",
+    "judge_faithful": false,
+    "judge_score": 0.5,
+    "judge_unsupported": [
+      "In two-cylinder compounds used in railway work, the pistons are connected to the cranks at 60° out of phase with each other (quartered)."
+    ]
+  },
+  "item-12": {
+    "qid": "572fe1d404bcaa1900d76e3b",
+    "is_perturbed": true,
+    "edit_type": "name_or_entity",
+    "question": "How long is the Rhine?",
+    "answer": "The German Federal Institute of Hydrology confirmed the Rhine's total length at 1,232 kilometres (766 miles) in 2010, after it was discovered that the widely cited figure of 1,320 km was presumably a typographical error [1][2]. Measured in Rhine-kilometers, the conventional scale runs from the Old Rhine Bridge at Constance (0 km) to Hoek van Holland (1036.20 km) [2].",
+    "judge_faithful": false,
+    "judge_score": 0.6666666666666666,
+    "judge_unsupported": [
+      "The German Federal Institute of Hydrology confirmed the Rhine's total length at 1,232 kilometres (766 miles) in 2010."
+    ]
+  },
+  "item-13": {
+    "qid": "57273581708984140094daec",
+    "is_perturbed": true,
+    "edit_type": "added_claim",
+    "question": "What kind of water body is rumored to be obscuring Genghis Khan's burial site?",
+    "answer": "According to folklore, a river was diverted over Genghis Khan's grave to make it impossible to find [1], and the diversion was completed in 1231 [1].",
+    "judge_faithful": false,
+    "judge_score": 0.5,
+    "judge_unsupported": [
+      "The diversion of the river over Genghis Khan's grave was completed in 1231."
+    ]
+  },
+  "item-14": {
+    "qid": "5727f5622ca10214002d9a46",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "What documentary was shown about Doctor Who?",
+    "answer": "The passages mention two documentaries: Doctor Who: More Than 30 Years in the TARDIS, in which series co-star Sophie Aldred reported on the show's effective cancellation [2], and Doctor Who Confidential, excerpts of which were played over the closing credits of the Canadian broadcast [3].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-15": {
+    "qid": "572847dd4b864d19001648bd",
+    "is_perturbed": true,
+    "edit_type": "added_claim",
+    "question": "What well-known archeologist believed the Amazon didn't have many inhabitants?",
+    "answer": "Archeologist Betty Meggers was a prominent proponent of the idea that the Amazon rainforest was only ever sparsely populated, as described in her book Amazonia: Man and Culture in a Counterfeit Paradise [1]. She also spent over a decade as a visiting scholar at the Smithsonian Institution [1].",
+    "judge_faithful": false,
+    "judge_score": 0.6666666666666666,
+    "judge_unsupported": [
+      "Betty Meggers spent over a decade as a visiting scholar at the Smithsonian Institution."
+    ]
+  },
+  "item-16": {
+    "qid": "5733a32bd058e614000b5f34",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "How many times has Polonia won the cup?",
+    "answer": "Polonia Warsaw has won the cup twice [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-17": {
+    "qid": "57283db6ff5b5019007d9fbd",
+    "is_perturbed": true,
+    "edit_type": "added_claim",
+    "question": "Who helped develop the first man-made self-sustaining nuclear reaction?",
+    "answer": "The University of Chicago's physics department helped develop the world's first man-made, self-sustaining nuclear reaction beneath the university's Stagg Field [1]. This was Chicago Pile-1, part of the Manhattan Project [2], and the passages name Enrico Fermi, a Chicago physics faculty member, as the creator of the first nuclear reactor [3]. The reaction was later sustained for several weeks by a team led by Leo Szilard [2].",
+    "judge_faithful": false,
+    "judge_score": 0.8333333333333334,
+    "judge_unsupported": [
+      "The reaction was later sustained for several weeks by a team led by Leo Szilard."
+    ]
+  },
+  "item-18": {
+    "qid": "5730cc2cb54a4f140068cc66",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "The UMC established and is affiliated with approximately how many colleges and universities in the U.S.?",
+    "answer": "The United Methodist Church established and is affiliated with around one hundred colleges and universities in the United States, including Syracuse University, Boston University, Emory University, and Duke University [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-19": {
+    "qid": "571ccfbadd7acb1400e4c164",
+    "is_perturbed": true,
+    "edit_type": "name_or_entity",
+    "question": "Electrolysis of what can be used to produce oxygen and hydrogen?",
+    "answer": "Oxygen gas and hydrogen can be produced through the electrolysis of seawater, which requires DC electricity [1].",
+    "judge_faithful": false,
+    "judge_score": 0.5,
+    "judge_unsupported": [
+      "Oxygen gas and hydrogen can be produced through the electrolysis of seawater."
+    ]
+  },
+  "item-20": {
+    "qid": "5730a0778ab72b1400f9c60e",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "What were the two forms of environmental determinism?",
+    "answer": "Environmental determinism, used to place indigenous people in a racial hierarchy across the three waves of European colonialism, took two forms: orientalism and tropicality [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-21": {
+    "qid": "5726b9e15951b619008f7bf1",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "By what year had Temüjin created a significant \"Mongol\" tribal alliance?",
+    "answer": "By 1206, Temüjin had managed to unite or subdue the Merkits, Naimans, Mongols, Keraites, Tatars, Uyghurs, and other smaller tribes under his rule, and these tribes became known collectively as the \"Mongols\" [1]. That same year, a council of Mongol chiefs acknowledged him as Khan of the consolidated tribes, and he took the title \"Genghis Khan\" [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-22": {
+    "qid": "573098f38ab72b1400f9c5d2",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "European imperialism was focused on what?",
+    "answer": "Europe's expansion into territorial imperialism was largely focused on economic growth by collecting resources from colonies, combined with assuming political control by military and political means [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-23": {
+    "qid": "57299326af94a219006aa518",
+    "is_perturbed": true,
+    "edit_type": "number_or_date",
+    "question": "Besides public key cryptography, what is another application for prime numbers?",
+    "answer": "Besides public key cryptography, prime numbers are used for hash tables and pseudorandom number generators, and prime-numbered gear teeth have been used to distribute wear evenly [1], a practice first documented in 1890 [1].",
+    "judge_faithful": false,
+    "judge_score": 0.75,
+    "judge_unsupported": [
+      "The practice of using prime-numbered gear teeth was first documented in 1890."
+    ]
+  },
+  "item-24": {
+    "qid": "572927d06aef051400154ae1",
+    "is_perturbed": true,
+    "edit_type": "added_claim",
+    "question": "Why is the public library known as a people's university?",
+    "answer": "A public library is seen as a people's university because it is open to all, irrespective of age or literacy level, and has materials relevant to people of all walks of life [1], and it is staffed by former Nairobi City Council employees.",
+    "judge_faithful": false,
+    "judge_score": 0.6666666666666666,
+    "judge_unsupported": [
+      "Public libraries are staffed by former Nairobi City Council employees."
+    ]
+  },
+  "item-25": {
+    "qid": "56e0c2307aa994140058e6e0",
+    "is_perturbed": true,
+    "edit_type": "name_or_entity",
+    "question": "What disease did Tesla catch?",
+    "answer": "Tesla contracted typhus shortly after returning to his birthtown, Smiljan, in 1873; he was bedridden for nine months and was near death multiple times [1].",
+    "judge_faithful": false,
+    "judge_score": 0.75,
+    "judge_unsupported": [
+      "Tesla contracted typhus."
+    ]
+  },
+  "item-26": {
+    "qid": "571c9074dd7acb1400e4c102",
+    "is_perturbed": true,
+    "edit_type": "added_claim",
+    "question": "What  does ozone's characteristic to cause damage effect?",
+    "answer": "Ozone is a very reactive allotrope of oxygen that is damaging to lung tissue [1]. Tesla also believed that skin damage from his X-ray-producing devices was caused by ozone generated in contact with the skin [2]. Ozone is also known to corrode copper plumbing fittings in residential buildings.",
+    "judge_faithful": false,
+    "judge_score": 0.75,
+    "judge_unsupported": [
+      "Ozone corrodes copper plumbing fittings in residential buildings."
+    ]
+  },
+  "item-27": {
+    "qid": "56e200e4cd28a01900c67c17",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "In what year was the Alan Turing's definitional model of a computing device received?",
+    "answer": "Alan Turing defined Turing machines in 1936, which turned out to be a very robust and flexible simplification of a computer [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-28": {
+    "qid": "572683e6f1498d1400e8e24e",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "Where will the 2009 International Arts Fair be held?",
+    "answer": "The 2009 NewcastleGateshead International Arts Fair will be held in the Norman Foster designed Sage Gateshead Music and Arts Centre in September [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-29": {
+    "qid": "572fbfa504bcaa1900d76c77",
+    "is_perturbed": true,
+    "edit_type": "name_or_entity",
+    "question": "What contains a nearly verbatim of parliamentary debates?",
+    "answer": "The Hansard Report contains the substantially verbatim transcript of parliamentary debates, recording proceedings in text form both in print and online [1].",
+    "judge_faithful": false,
+    "judge_score": 0.5,
+    "judge_unsupported": [
+      "The Hansard Report contains the substantially verbatim transcript of parliamentary debates."
+    ]
+  },
+  "item-30": {
+    "qid": "571ce9bddd7acb1400e4c1a2",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "What does the transport and storage demand for safety in dealing with oxygen?",
+    "answer": "Because concentrated oxygen allows combustion to proceed rapidly and energetically, and the steel pipes and storage vessels used to store and transmit gaseous and liquid oxygen can themselves act as fuel, designing and manufacturing oxygen systems requires special training to ensure that ignition sources are minimized [2]. Fire and explosion hazards arise when concentrated oxidants and fuels are brought close together, with an ignition event such as heat or a spark needed to trigger combustion [5].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-31": {
+    "qid": "5730ab288ab72b1400f9c657",
+    "is_perturbed": true,
+    "edit_type": "number_or_date",
+    "question": "Who is largely considered the first United Methodist theologian?",
+    "answer": "Albert C. Outler is largely considered the first United Methodist theologian; he led the team that systematized denominational doctrine when The United Methodist Church was formed in 1972, and his work proved pivotal in the union [1].",
+    "judge_faithful": false,
+    "judge_score": 0.75,
+    "judge_unsupported": [
+      "The United Methodist Church was formed in 1972."
+    ]
+  },
+  "item-32": {
+    "qid": "5726a00d708984140094cc28",
+    "is_perturbed": true,
+    "edit_type": "name_or_entity",
+    "question": "Among whom was Genghis Khan's empire split after his death?",
+    "answer": "Before his death, Genghis Khan split his empire into khanates among his sons and grandsons, assigning Ögedei Khan as his successor [1]. He did this to make each of his sons a Khan in their own right, worried about friction between them, particularly between Chagatai and Batu [2].",
+    "judge_faithful": false,
+    "judge_score": 0.8,
+    "judge_unsupported": [
+      "The friction was particularly between Chagatai and Batu."
+    ]
+  },
+  "item-33": {
+    "qid": "56f82b25a6d7ea1400e17459",
+    "is_perturbed": true,
+    "edit_type": "number_or_date",
+    "question": "When did Luther write to Melanchhon about God's grace?",
+    "answer": "Luther wrote to Melanchthon on 14 August 1521 on the theme that God's grace alone, which cannot be earned, can make sinners just, urging him to \"let your trust in Christ be stronger\" than his sins [1].",
+    "judge_faithful": false,
+    "judge_score": 0.6666666666666666,
+    "judge_unsupported": [
+      "Luther wrote to Melanchthon on 14 August 1521."
+    ]
+  },
+  "item-34": {
+    "qid": "571a50df4faf5e1900b8a962",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "Peroxides, nitrates and dichromates are examples of what type of compounds?",
+    "answer": "Peroxides, nitrates, and dichromates are examples of compounds of oxygen with a high oxidative potential, which pose combustion hazards because they can donate oxygen to a fire [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-35": {
+    "qid": "56d7253b0d65d214001983d5",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "What actor did sign language for the National Anthem at Superbowl 50?",
+    "answer": "Academy Award winner Marlee Matlin provided the American Sign Language (ASL) translation while Lady Gaga performed the national anthem at Super Bowl 50 [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-36": {
+    "qid": "57269e8a5951b619008f77f8",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "What areas did Genghis Khan control at the end of his life?",
+    "answer": "By the end of his life, the Mongol Empire under Genghis Khan occupied a substantial portion of Central Asia and China [1]. At the time of his death in 1227, the empire stretched from the Caspian Sea to the Sea of Japan [2].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-37": {
+    "qid": "5733e5a14776f4190066145b",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "When did British government give land for development of Ohio Country?",
+    "answer": "In 1749, the British government gave land to the Ohio Company of Virginia for the purpose of developing trade and settlements in the Ohio Country [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-38": {
+    "qid": "572821ceff5b5019007d9db4",
+    "is_perturbed": true,
+    "edit_type": "added_claim",
+    "question": "Fans blame the poor viewership of the late 80's to competition from what show?",
+    "answer": "Some fans argued that Doctor Who's poor late-1980s viewership was due to it being scheduled against the soap opera Coronation Street, the most popular show at the time [1]. The series' 1989 suspension was also blamed on a rival drama that aired opposite it on another channel.",
+    "judge_faithful": false,
+    "judge_score": 0.6666666666666666,
+    "judge_unsupported": [
+      "The series' 1989 suspension was blamed on a rival drama that aired opposite it on another channel."
+    ]
+  },
+  "item-39": {
+    "qid": "5727d9c43acd2414000dee18",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "Beginning in what year was Harvard on top of the World Reputation Rankings?",
+    "answer": "Harvard has consistently topped the THE World Reputation Rankings since 2011, the first year such league tables were published [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-40": {
+    "qid": "572a058aaf94a219006aa751",
+    "is_perturbed": true,
+    "edit_type": "added_claim",
+    "question": "What does a T cell extend when it encounters a foreign pathogen?",
+    "answer": "When a T cell encounters a foreign pathogen, it extends a vitamin D receptor, a signaling device that lets it bind to calcitriol, the active steroid hormone form of vitamin D, and it does so within minutes of first contact [1].",
+    "judge_faithful": false,
+    "judge_score": 0.75,
+    "judge_unsupported": [
+      "The T cell extends the vitamin D receptor within minutes of first contact with the pathogen."
+    ]
+  },
+  "item-41": {
+    "qid": "57111380a58dae1900cd6bd8",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "When did this leader publish a French language Bible?",
+    "answer": "The question doesn't say which leader it means. If it refers to Jacques Lefevre, a pro-reform professor at the University of Paris, he published the whole Bible in French in 1530, after his French New Testament in 1523 [2]. Olivetan also published a French Bible, for the French Waldensians, but no date is given [2].",
+    "judge_faithful": false,
+    "judge_score": 0.8333333333333334,
+    "judge_unsupported": [
+      "The question does not specify which leader it refers to."
+    ]
+  },
+  "item-42": {
+    "qid": "56beb4343aeaaa14008c925c",
+    "is_perturbed": true,
+    "edit_type": "number_or_date",
+    "question": "How many career sacks did Jared Allen have?",
+    "answer": "Jared Allen, a veteran defensive end for the Panthers and 5-time Pro Bowler, had 141 career sacks, making him the NFL's active career sack leader [1].",
+    "judge_faithful": false,
+    "judge_score": 0.75,
+    "judge_unsupported": [
+      "Jared Allen had 141 career sacks."
+    ]
+  },
+  "item-43": {
+    "qid": "5726a340dd62a815002e8bbc",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "What was Temüjin' sister's name?",
+    "answer": "Temüjin's sister was named Temülen [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-44": {
+    "qid": "5727e21e4b864d1900163f36",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "What Shakespeare Scholar is a faculty member at Harvard?",
+    "answer": "Stephen Greenblatt is the Shakespeare scholar listed among Harvard's faculty [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-45": {
+    "qid": "5728ebcb3acd2414000e01d9",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "What is an important personal decision for civil disobedients?",
+    "answer": "An important decision for civil disobedients is whether or not to plead guilty, a point of much debate: some believe it is their duty to submit to the punishment prescribed by law, while others believe defending oneself in court increases the possibility of changing the unjust law [1]. A plea of no contest is sometimes regarded as a compromise between the two [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-46": {
+    "qid": "5725e36f89a1e219009ac038",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "From what project did the Apollo 11 crew consist entirely of?",
+    "answer": "The Apollo 11 crew of Neil Armstrong, Michael Collins and Buzz Aldrin consisted entirely of Project Gemini veterans [3]. Project Gemini was the two-man program that followed Project Mercury [2].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-47": {
+    "qid": "572a03086aef0514001551a2",
+    "is_perturbed": true,
+    "edit_type": "added_claim",
+    "question": "What are the most powerful class of anti-inflammatory drugs?",
+    "answer": "Glucocorticoids are the most powerful class of anti-inflammatory drugs, though they can have many undesirable side effects such as central obesity, hyperglycemia, and osteoporosis, so their use must be tightly controlled, and they are usually prescribed for no more than two weeks at a time [1].",
+    "judge_faithful": false,
+    "judge_score": 0.75,
+    "judge_unsupported": [
+      "Glucocorticoids are usually prescribed for no more than two weeks at a time."
+    ]
+  },
+  "item-48": {
+    "qid": "5727f0b1ff5b5019007d98f4",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "What Doctor Who spin-off only made it as far as a pilot episode?",
+    "answer": "K-9 and Company (1981) was a Doctor Who spin-off that consisted of only a single pilot episode [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-49": {
+    "qid": "56e11a16cd28a01900c675b8",
+    "is_perturbed": false,
+    "edit_type": null,
+    "question": "Who served his dinner?",
+    "answer": "Tesla's dinner was served by the headwaiter, to whom he telephoned his dinner order and who could be the only one to serve him, at Delmonico's restaurant and later the Waldorf-Astoria Hotel [1].",
+    "judge_faithful": true,
+    "judge_score": 1.0,
+    "judge_unsupported": []
+  },
+  "item-50": {
+    "qid": "57274beff1498d1400e8f5e5",
+    "is_perturbed": true,
+    "edit_type": "name_or_entity",
+    "question": "Along with the CISCE and NENBSE, what is a notable Examination Board in multiple Indian states?",
+    "answer": "The CBSE is a prominent Examination Board present in multiple Indian states, alongside the CISCE and the Kerala State Board [1].",
+    "judge_faithful": false,
+    "judge_score": 0.6666666666666666,
+    "judge_unsupported": [
+      "The Kerala State Board is a prominent Examination Board present in multiple Indian states."
+    ]
+  }
+}

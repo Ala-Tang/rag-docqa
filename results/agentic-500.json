@@ -1,0 +1,567 @@
+{
+  "command": "uv run --env-file .env python -m ragqa.eval_agentic --sample 500 --tune-sample 500 --name agentic-500",
+  "config": {
+    "name": "agentic-500",
+    "questions": 500,
+    "tune_questions": 500,
+    "seed": 0,
+    "offset": 0,
+    "tune_offset": 2000,
+    "index": "paragraph",
+    "rerank_depth": 20,
+    "pool_size": 30,
+    "rrf_k": 1,
+    "rewriter": "claude:claude-haiku-5-5",
+    "rewriter_effort": "low",
+    "reranker": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "embedder": "BAAI/bge-small-en-v1.5"
+  },
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16
+  },
+  "tuning": {
+    "signal": "top1",
+    "threshold": 1.6502408991323243,
+    "baseline_mrr@10": 0.9196269841269841,
+    "always_mrr@10": 0.9212936507936509,
+    "per_signal": {
+      "top1": {
+        "threshold": 1.6502408991323243,
+        "mrr@10": 0.9212936507936509,
+        "trigger_rate": 0.148,
+        "table": [
+          {
+            "threshold": -Infinity,
+            "trigger_rate": 0.0,
+            "score": 0.9196269841269841
+          },
+          {
+            "threshold": -1.002934454871582,
+            "trigger_rate": 0.05,
+            "score": 0.9192936507936509
+          },
+          {
+            "threshold": 0.7803513417707214,
+            "trigger_rate": 0.1,
+            "score": 0.9192936507936509
+          },
+          {
+            "threshold": 1.6502408991323243,
+            "trigger_rate": 0.148,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 2.4768846045003663,
+            "trigger_rate": 0.198,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 3.1171789179311524,
+            "trigger_rate": 0.25,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 3.7122268686757813,
+            "trigger_rate": 0.302,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 4.366689206169678,
+            "trigger_rate": 0.354,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 4.94756031136377,
+            "trigger_rate": 0.404,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 5.23142147164209,
+            "trigger_rate": 0.456,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 5.5936665544973145,
+            "trigger_rate": 0.508,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 5.850930691765381,
+            "trigger_rate": 0.558,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 6.1378746042714845,
+            "trigger_rate": 0.61,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 6.463930607842041,
+            "trigger_rate": 0.66,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 6.754959107445313,
+            "trigger_rate": 0.712,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 7.1711130152211915,
+            "trigger_rate": 0.762,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 7.577508927391602,
+            "trigger_rate": 0.812,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 8.015752793358399,
+            "trigger_rate": 0.864,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 8.389948845909668,
+            "trigger_rate": 0.914,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 9.00882625679834,
+            "trigger_rate": 0.966,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": Infinity,
+            "trigger_rate": 1.0,
+            "score": 0.9212936507936509
+          }
+        ]
+      },
+      "gap": {
+        "threshold": 4.065447569893433,
+        "mrr@10": 0.9212936507936509,
+        "trigger_rate": 0.428,
+        "table": [
+          {
+            "threshold": -Infinity,
+            "trigger_rate": 0.0,
+            "score": 0.9196269841269841
+          },
+          {
+            "threshold": 0.41144466500146487,
+            "trigger_rate": 0.05,
+            "score": 0.9196269841269841
+          },
+          {
+            "threshold": 0.8344470868573913,
+            "trigger_rate": 0.1,
+            "score": 0.9196269841269841
+          },
+          {
+            "threshold": 1.2306105504499207,
+            "trigger_rate": 0.152,
+            "score": 0.9192936507936509
+          },
+          {
+            "threshold": 1.7780222902761231,
+            "trigger_rate": 0.202,
+            "score": 0.9192936507936509
+          },
+          {
+            "threshold": 2.1533122072683106,
+            "trigger_rate": 0.254,
+            "score": 0.9192936507936509
+          },
+          {
+            "threshold": 2.7275029207335244,
+            "trigger_rate": 0.306,
+            "score": 0.9192936507936509
+          },
+          {
+            "threshold": 3.3166332254873048,
+            "trigger_rate": 0.358,
+            "score": 0.9192936507936509
+          },
+          {
+            "threshold": 3.919543505714966,
+            "trigger_rate": 0.41,
+            "score": 0.9192936507936509
+          },
+          {
+            "threshold": 4.065447569893433,
+            "trigger_rate": 0.428,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 4.624942065285278,
+            "trigger_rate": 0.48,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 5.129127265022827,
+            "trigger_rate": 0.53,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 5.775346280144287,
+            "trigger_rate": 0.582,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 6.407767058418823,
+            "trigger_rate": 0.632,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 7.171547264860703,
+            "trigger_rate": 0.682,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 7.910514832542969,
+            "trigger_rate": 0.734,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 8.635799528168274,
+            "trigger_rate": 0.784,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 9.577799798058106,
+            "trigger_rate": 0.836,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 10.709347487495972,
+            "trigger_rate": 0.886,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 12.476083756493164,
+            "trigger_rate": 0.936,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": 15.86232853035791,
+            "trigger_rate": 0.988,
+            "score": 0.9212936507936509
+          },
+          {
+            "threshold": Infinity,
+            "trigger_rate": 1.0,
+            "score": 0.9212936507936509
+          }
+        ]
+      }
+    }
+  },
+  "eval": {
+    "all": {
+      "hybrid+rerank（基线）": {
+        "questions": 500,
+        "recall@1": 0.878,
+        "recall@1_ci95": [
+          0.8463946427702861,
+          0.9038411456203509
+        ],
+        "recall@5": 0.98,
+        "recall@5_ci95": [
+          0.9635794314459021,
+          0.9891009347644306
+        ],
+        "recall@10": 0.988,
+        "recall@10_ci95": [
+          0.9740692922810136,
+          0.9944890800328247
+        ],
+        "mrr@10": 0.9224214285714286,
+        "latency_ms": {
+          "mean": 1802.5228733993135,
+          "p50": 1777.0497999736108,
+          "p95": 2889.0984999598004
+        },
+        "trigger_rate": 0.0,
+        "triggered": 0,
+        "extra_ms_when_triggered": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "corrective（调参集选的阈值）": {
+        "questions": 500,
+        "recall@1": 0.878,
+        "recall@1_ci95": [
+          0.8463946427702861,
+          0.9038411456203509
+        ],
+        "recall@5": 0.98,
+        "recall@5_ci95": [
+          0.9635794314459021,
+          0.9891009347644306
+        ],
+        "recall@10": 0.988,
+        "recall@10_ci95": [
+          0.9740692922810136,
+          0.9944890800328247
+        ],
+        "mrr@10": 0.9224214285714286,
+        "latency_ms": {
+          "mean": 2278.8061941999476,
+          "p50": 1901.3055000104941,
+          "p95": 5527.919700078201
+        },
+        "trigger_rate": 0.134,
+        "triggered": 67,
+        "extra_ms_when_triggered": 3554.3531403032393,
+        "input_tokens": 48122,
+        "output_tokens": 12254
+      },
+      "always（每题都改写）": {
+        "questions": 500,
+        "recall@1": 0.878,
+        "recall@1_ci95": [
+          0.8463946427702861,
+          0.9038411456203509
+        ],
+        "recall@5": 0.98,
+        "recall@5_ci95": [
+          0.9635794314459021,
+          0.9891009347644306
+        ],
+        "recall@10": 0.988,
+        "recall@10_ci95": [
+          0.9740692922810136,
+          0.9944890800328247
+        ],
+        "mrr@10": 0.9223857142857143,
+        "latency_ms": {
+          "mean": 5191.928632602328,
+          "p50": 5214.697299990803,
+          "p95": 7017.306400055531
+        },
+        "trigger_rate": 1.0,
+        "triggered": 500,
+        "extra_ms_when_triggered": 3389.405759203015,
+        "input_tokens": 360136,
+        "output_tokens": 98089
+      }
+    },
+    "hard": {
+      "hybrid+rerank（基线）": {
+        "questions": 61,
+        "recall@1": 0.0,
+        "recall@1_ci95": [
+          0.0,
+          0.05924591620194442
+        ],
+        "recall@5": 0.8360655737704918,
+        "recall@5_ci95": [
+          0.7238692567544832,
+          0.9084408651425705
+        ],
+        "recall@10": 0.9016393442622951,
+        "recall@10_ci95": [
+          0.8015516580247642,
+          0.9541360486326903
+        ],
+        "mrr@10": 0.3641100702576112,
+        "latency_ms": {
+          "mean": 1884.9869081941356,
+          "p50": 1797.6130000315607,
+          "p95": 3468.5364000033587
+        },
+        "trigger_rate": 0.0,
+        "triggered": 0,
+        "extra_ms_when_triggered": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "corrective（调参集选的阈值）": {
+        "questions": 61,
+        "recall@1": 0.0,
+        "recall@1_ci95": [
+          0.0,
+          0.05924591620194442
+        ],
+        "recall@5": 0.8360655737704918,
+        "recall@5_ci95": [
+          0.7238692567544832,
+          0.9084408651425705
+        ],
+        "recall@10": 0.9016393442622951,
+        "recall@10_ci95": [
+          0.8015516580247642,
+          0.9541360486326903
+        ],
+        "mrr@10": 0.3641100702576112,
+        "latency_ms": {
+          "mean": 2627.3842475378933,
+          "p50": 1971.9355000415817,
+          "p95": 6070.960399985779
+        },
+        "trigger_rate": 0.21311475409836064,
+        "triggered": 13,
+        "extra_ms_when_triggered": 3483.5567461514775,
+        "input_tokens": 9319,
+        "output_tokens": 2431
+      },
+      "always（每题都改写）": {
+        "questions": 61,
+        "recall@1": 0.0,
+        "recall@1_ci95": [
+          0.0,
+          0.05924591620194442
+        ],
+        "recall@5": 0.8360655737704918,
+        "recall@5_ci95": [
+          0.7238692567544832,
+          0.9084408651425705
+        ],
+        "recall@10": 0.9016393442622951,
+        "recall@10_ci95": [
+          0.8015516580247642,
+          0.9541360486326903
+        ],
+        "mrr@10": 0.36381733021077284,
+        "latency_ms": {
+          "mean": 5046.447155742379,
+          "p50": 4960.588600020856,
+          "p95": 7320.060399943031
+        },
+        "trigger_rate": 1.0,
+        "triggered": 61,
+        "extra_ms_when_triggered": 3161.4602475482434,
+        "input_tokens": 43862,
+        "output_tokens": 11484
+      }
+    },
+    "easy": {
+      "hybrid+rerank（基线）": {
+        "questions": 439,
+        "recall@1": 1.0,
+        "recall@1_ci95": [
+          0.9913251148943548,
+          0.9999999999999999
+        ],
+        "recall@5": 1.0,
+        "recall@5_ci95": [
+          0.9913251148943548,
+          0.9999999999999999
+        ],
+        "recall@10": 1.0,
+        "recall@10_ci95": [
+          0.9913251148943548,
+          0.9999999999999999
+        ],
+        "mrr@10": 1.0,
+        "latency_ms": {
+          "mean": 1791.0643173116503,
+          "p50": 1777.0497999736108,
+          "p95": 2887.49229995301
+        },
+        "trigger_rate": 0.0,
+        "triggered": 0,
+        "extra_ms_when_triggered": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "corrective（调参集选的阈值）": {
+        "questions": 439,
+        "recall@1": 1.0,
+        "recall@1_ci95": [
+          0.9913251148943548,
+          0.9999999999999999
+        ],
+        "recall@5": 1.0,
+        "recall@5_ci95": [
+          0.9913251148943548,
+          0.9999999999999999
+        ],
+        "recall@10": 1.0,
+        "recall@10_ci95": [
+          0.9913251148943548,
+          0.9999999999999999
+        ],
+        "mrr@10": 1.0,
+        "latency_ms": {
+          "mean": 2230.3705193625565,
+          "p50": 1888.7634000275284,
+          "p95": 5524.169899930712
+        },
+        "trigger_rate": 0.12300683371298406,
+        "triggered": 54,
+        "extra_ms_when_triggered": 3571.396716673108,
+        "input_tokens": 38803,
+        "output_tokens": 9823
+      },
+      "always（每题都改写）": {
+        "questions": 439,
+        "recall@1": 1.0,
+        "recall@1_ci95": [
+          0.9913251148943548,
+          0.9999999999999999
+        ],
+        "recall@5": 1.0,
+        "recall@5_ci95": [
+          0.9913251148943548,
+          0.9999999999999999
+        ],
+        "recall@10": 1.0,
+        "recall@10_ci95": [
+          0.9913251148943548,
+          0.9999999999999999
+        ],
+        "mrr@10": 1.0,
+        "latency_ms": {
+          "mean": 5212.14359863526,
+          "p50": 5248.130999971181,
+          "p95": 6968.955599993933
+        },
+        "trigger_rate": 1.0,
+        "triggered": 439,
+        "extra_ms_when_triggered": 3421.0792813236094,
+        "input_tokens": 316274,
+        "output_tokens": 86605
+      }
+    },
+    "changes": {
+      "corrective（调参集选的阈值）": {
+        "better": 0,
+        "worse": 0,
+        "top1_fixed": 0,
+        "top1_broken": 0
+      },
+      "always（每题都改写）": {
+        "better": 0,
+        "worse": 1,
+        "top1_fixed": 0,
+        "top1_broken": 0
+      }
+    },
+    "trigger_diagnostics": {
+      "hard_trigger_rate": 0.21311475409836064,
+      "easy_trigger_rate": 0.12300683371298406,
+      "precision": 0.19402985074626866,
+      "auroc": 0.6811307367713507
+    }
+  },
+  "usage": {
+    "rewrites": 1000,
+    "errors": 0,
+    "input_tokens": 720397,
+    "output_tokens": 194834,
+    "mean_rewrite_ms": 2166.703924499918,
+    "mean_correction_ms": 1209.9256069012336,
+    "new_calls": 979,
+    "this_run_api_usage": {
+      "calls": 979,
+      "input_tokens": 705288,
+      "output_tokens": 190948
+    },
+    "model": "claude-haiku-5-5",
+    "cost_usd": 0.16945670000000002,
+    "cost_usd_text": "约 0.1695 美元（按 Haiku 5.5 公布价：输入 0.10、输出 0.50 美元 / 百万 token）"
+  }
+}

@@ -1,0 +1,973 @@
+{
+  "command": "uv run --env-file .env python -m ragqa.eval_adaptive --per-type 3 --squad 2 --offset 60 --name adaptive-probe",
+  "config": {
+    "per_type": 3,
+    "multihop_questions": 12,
+    "squad_questions": 2,
+    "seed": 0,
+    "offset": 60,
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "single_k": 6,
+    "per_sub": 4,
+    "max_context": 10,
+    "rerank_depth": 20
+  },
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16
+  },
+  "routers": {
+    "llm": {
+      "accuracy": 0.9285714285714286,
+      "accuracy_ci95": [
+        0.6853073044604219,
+        0.9872781138877085
+      ],
+      "confusion": {
+        "multi": {
+          "multi": 9
+        },
+        "refuse": {
+          "multi": 1,
+          "refuse": 2
+        },
+        "single": {
+          "single": 2
+        }
+      },
+      "questions": 14
+    },
+    "rule": {
+      "accuracy": 0.9285714285714286,
+      "accuracy_ci95": [
+        0.6853073044604219,
+        0.9872781138877085
+      ],
+      "confusion": {
+        "multi": {
+          "multi": 9
+        },
+        "refuse": {
+          "multi": 1,
+          "refuse": 2
+        },
+        "single": {
+          "single": 2
+        }
+      },
+      "questions": 14
+    }
+  },
+  "routers_by_pool": {
+    "multihop": {
+      "llm": {
+        "accuracy": 0.9166666666666666,
+        "accuracy_ci95": [
+          0.6461140782014047,
+          0.9851352905492264
+        ],
+        "confusion": {
+          "multi": {
+            "multi": 9
+          },
+          "refuse": {
+            "multi": 1,
+            "refuse": 2
+          }
+        },
+        "questions": 12
+      },
+      "rule": {
+        "accuracy": 0.9166666666666666,
+        "accuracy_ci95": [
+          0.6461140782014047,
+          0.9851352905492264
+        ],
+        "confusion": {
+          "multi": {
+            "multi": 9
+          },
+          "refuse": {
+            "multi": 1,
+            "refuse": 2
+          }
+        },
+        "questions": 12
+      }
+    },
+    "squad": {
+      "llm": {
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          0.34237195288961925,
+          1.0
+        ],
+        "confusion": {
+          "single": {
+            "single": 2
+          }
+        },
+        "questions": 2
+      },
+      "rule": {
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          0.34237195288961925,
+          1.0
+        ],
+        "confusion": {
+          "single": {
+            "single": 2
+          }
+        },
+        "questions": 2
+      }
+    }
+  },
+  "systems": {
+    "all": {
+      "always-single": {
+        "questions": 14,
+        "accuracy": 0.7142857142857143,
+        "accuracy_ci95": [
+          0.4535045882751561,
+          0.882788120898909
+        ],
+        "answerable_questions": 11,
+        "answerable_accuracy": 0.6363636363636364,
+        "null_questions": 3,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.2727272727272727,
+        "api_calls": 1.0,
+        "input_tokens": 3411.785714285714,
+        "output_tokens": 186.5,
+        "cost_usd_per_1k": 0.43442857142857144,
+        "latency_ms": {
+          "mean": 4793.9167499966325,
+          "p50": 4215.129599964712,
+          "p95": 8749.61749999784
+        },
+        "routes": {
+          "single": 14
+        },
+        "fallbacks": 0
+      },
+      "always-multi": {
+        "questions": 14,
+        "accuracy": 0.8571428571428571,
+        "accuracy_ci95": [
+          0.600580922361363,
+          0.9599069262620787
+        ],
+        "answerable_questions": 11,
+        "answerable_accuracy": 0.8181818181818182,
+        "null_questions": 3,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.09090909090909091,
+        "api_calls": 2.0,
+        "input_tokens": 5205.571428571428,
+        "output_tokens": 250.42857142857142,
+        "cost_usd_per_1k": 0.6457714285714286,
+        "latency_ms": {
+          "mean": 11903.834928546401,
+          "p50": 10968.04449998308,
+          "p95": 19213.702799926978
+        },
+        "routes": {
+          "multi": 14
+        },
+        "fallbacks": 0
+      },
+      "adaptive-llm": {
+        "questions": 14,
+        "accuracy": 0.8571428571428571,
+        "accuracy_ci95": [
+          0.600580922361363,
+          0.9599069262620787
+        ],
+        "answerable_questions": 11,
+        "answerable_accuracy": 0.8181818181818182,
+        "null_questions": 3,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.09090909090909091,
+        "api_calls": 2.5714285714285716,
+        "input_tokens": 5505.571428571428,
+        "output_tokens": 300.2857142857143,
+        "cost_usd_per_1k": 0.7006999999999999,
+        "latency_ms": {
+          "mean": 12109.508749983173,
+          "p50": 12272.301100019831,
+          "p95": 22736.907899961807
+        },
+        "routes": {
+          "multi": 10,
+          "refuse": 2,
+          "single": 2
+        },
+        "fallbacks": 0
+      },
+      "adaptive-rule": {
+        "questions": 14,
+        "accuracy": 0.8571428571428571,
+        "accuracy_ci95": [
+          0.600580922361363,
+          0.9599069262620787
+        ],
+        "answerable_questions": 11,
+        "answerable_accuracy": 0.8181818181818182,
+        "null_questions": 3,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.09090909090909091,
+        "api_calls": 1.5714285714285714,
+        "input_tokens": 4342.642857142857,
+        "output_tokens": 221.64285714285714,
+        "cost_usd_per_1k": 0.5450857142857143,
+        "latency_ms": {
+          "mean": 9716.314721411825,
+          "p50": 10750.800599984359,
+          "p95": 19221.705699921586
+        },
+        "routes": {
+          "multi": 10,
+          "refuse": 2,
+          "single": 2
+        },
+        "fallbacks": 0
+      },
+      "adaptive-llm+fallback": {
+        "questions": 14,
+        "accuracy": 0.7857142857142857,
+        "accuracy_ci95": [
+          0.5241027622679172,
+          0.9242875166308363
+        ],
+        "answerable_questions": 11,
+        "answerable_accuracy": 0.7272727272727273,
+        "null_questions": 3,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.09090909090909091,
+        "api_calls": 3.2857142857142856,
+        "input_tokens": 8678.142857142857,
+        "output_tokens": 379.64285714285717,
+        "cost_usd_per_1k": 1.0576357142857142,
+        "latency_ms": {
+          "mean": 13401.432928550223,
+          "p50": 13736.792800016701,
+          "p95": 26126.5018999693
+        },
+        "routes": {
+          "multi": 10,
+          "refuse": 2,
+          "single": 2
+        },
+        "fallbacks": 3
+      }
+    },
+    "multihop": {
+      "always-single": {
+        "questions": 12,
+        "accuracy": 0.6666666666666666,
+        "accuracy_ci95": [
+          0.3906175873976139,
+          0.8618821601026385
+        ],
+        "answerable_questions": 9,
+        "answerable_accuracy": 0.5555555555555556,
+        "null_questions": 3,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.3333333333333333,
+        "api_calls": 1.0,
+        "input_tokens": 3634.5,
+        "output_tokens": 196.41666666666666,
+        "cost_usd_per_1k": 0.4616583333333334,
+        "latency_ms": {
+          "mean": 5058.984099994025,
+          "p50": 4623.033999989275,
+          "p95": 8749.61749999784
+        },
+        "routes": {
+          "single": 12
+        },
+        "fallbacks": 0
+      },
+      "always-multi": {
+        "questions": 12,
+        "accuracy": 0.8333333333333334,
+        "accuracy_ci95": [
+          0.5519636426153274,
+          0.9530358523851776
+        ],
+        "answerable_questions": 9,
+        "answerable_accuracy": 0.7777777777777778,
+        "null_questions": 3,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.1111111111111111,
+        "api_calls": 2.0,
+        "input_tokens": 5710.25,
+        "output_tokens": 261.4166666666667,
+        "cost_usd_per_1k": 0.7017333333333333,
+        "latency_ms": {
+          "mean": 12817.666591635012,
+          "p50": 11062.286199943628,
+          "p95": 19213.702799926978
+        },
+        "routes": {
+          "multi": 12
+        },
+        "fallbacks": 0
+      },
+      "adaptive-llm": {
+        "questions": 12,
+        "accuracy": 0.8333333333333334,
+        "accuracy_ci95": [
+          0.5519636426153274,
+          0.9530358523851776
+        ],
+        "answerable_questions": 9,
+        "answerable_accuracy": 0.7777777777777778,
+        "null_questions": 3,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.1111111111111111,
+        "api_calls": 2.6666666666666665,
+        "input_tokens": 5895.333333333333,
+        "output_tokens": 319.0833333333333,
+        "cost_usd_per_1k": 0.7490749999999999,
+        "latency_ms": {
+          "mean": 13331.872558313384,
+          "p50": 12431.089100020472,
+          "p95": 22736.907899961807
+        },
+        "routes": {
+          "multi": 10,
+          "refuse": 2
+        },
+        "fallbacks": 0
+      },
+      "adaptive-rule": {
+        "questions": 12,
+        "accuracy": 0.8333333333333334,
+        "accuracy_ci95": [
+          0.5519636426153274,
+          0.9530358523851776
+        ],
+        "answerable_questions": 9,
+        "answerable_accuracy": 0.7777777777777778,
+        "null_questions": 3,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.1111111111111111,
+        "api_calls": 1.6666666666666667,
+        "input_tokens": 4720.5,
+        "output_tokens": 237.41666666666666,
+        "cost_usd_per_1k": 0.5907583333333334,
+        "latency_ms": {
+          "mean": 10801.648541644681,
+          "p50": 10979.391400003806,
+          "p95": 19221.705699921586
+        },
+        "routes": {
+          "multi": 10,
+          "refuse": 2
+        },
+        "fallbacks": 0
+      },
+      "adaptive-llm+fallback": {
+        "questions": 12,
+        "accuracy": 0.8333333333333334,
+        "accuracy_ci95": [
+          0.5519636426153274,
+          0.9530358523851776
+        ],
+        "answerable_questions": 9,
+        "answerable_accuracy": 0.7777777777777778,
+        "null_questions": 3,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.1111111111111111,
+        "api_calls": 3.3333333333333335,
+        "input_tokens": 9291.0,
+        "output_tokens": 399.1666666666667,
+        "cost_usd_per_1k": 1.1286833333333335,
+        "latency_ms": {
+          "mean": 14619.709874973827,
+          "p50": 13777.696399891283,
+          "p95": 26126.5018999693
+        },
+        "routes": {
+          "multi": 10,
+          "refuse": 2
+        },
+        "fallbacks": 2
+      }
+    },
+    "squad": {
+      "always-single": {
+        "questions": 2,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          0.34237195288961925,
+          1.0
+        ],
+        "answerable_questions": 2,
+        "answerable_accuracy": 1.0,
+        "null_questions": 0,
+        "null_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "api_calls": 1.0,
+        "input_tokens": 2075.5,
+        "output_tokens": 127.0,
+        "cost_usd_per_1k": 0.27105,
+        "latency_ms": {
+          "mean": 3203.5126500122715,
+          "p50": 2788.0212999880314,
+          "p95": 3619.0040000365116
+        },
+        "routes": {
+          "single": 2
+        },
+        "fallbacks": 0
+      },
+      "always-multi": {
+        "questions": 2,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          0.34237195288961925,
+          1.0
+        ],
+        "answerable_questions": 2,
+        "answerable_accuracy": 1.0,
+        "null_questions": 0,
+        "null_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "api_calls": 2.0,
+        "input_tokens": 2177.5,
+        "output_tokens": 184.5,
+        "cost_usd_per_1k": 0.31,
+        "latency_ms": {
+          "mean": 6420.844950014725,
+          "p50": 6284.351200039964,
+          "p95": 6557.3386999894865
+        },
+        "routes": {
+          "multi": 2
+        },
+        "fallbacks": 0
+      },
+      "adaptive-llm": {
+        "questions": 2,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          0.34237195288961925,
+          1.0
+        ],
+        "answerable_questions": 2,
+        "answerable_accuracy": 1.0,
+        "null_questions": 0,
+        "null_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "api_calls": 2.0,
+        "input_tokens": 3167.0,
+        "output_tokens": 187.5,
+        "cost_usd_per_1k": 0.41045000000000004,
+        "latency_ms": {
+          "mean": 4775.325900001917,
+          "p50": 4200.98089997191,
+          "p95": 5349.670900031924
+        },
+        "routes": {
+          "single": 2
+        },
+        "fallbacks": 0
+      },
+      "adaptive-rule": {
+        "questions": 2,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          0.34237195288961925,
+          1.0
+        ],
+        "answerable_questions": 2,
+        "answerable_accuracy": 1.0,
+        "null_questions": 0,
+        "null_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "api_calls": 1.0,
+        "input_tokens": 2075.5,
+        "output_tokens": 127.0,
+        "cost_usd_per_1k": 0.27105,
+        "latency_ms": {
+          "mean": 3204.3118000146933,
+          "p50": 2788.8128999620676,
+          "p95": 3619.810700067319
+        },
+        "routes": {
+          "single": 2
+        },
+        "fallbacks": 0
+      },
+      "adaptive-llm+fallback": {
+        "questions": 2,
+        "accuracy": 0.5,
+        "accuracy_ci95": [
+          0.09452865480086614,
+          0.9054713451991339
+        ],
+        "answerable_questions": 2,
+        "answerable_accuracy": 0.5,
+        "null_questions": 0,
+        "null_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "api_calls": 3.0,
+        "input_tokens": 5001.0,
+        "output_tokens": 262.5,
+        "cost_usd_per_1k": 0.63135,
+        "latency_ms": {
+          "mean": 6091.771250008605,
+          "p50": 5324.903499975335,
+          "p95": 6858.639000041876
+        },
+        "routes": {
+          "single": 2
+        },
+        "fallbacks": 1
+      }
+    }
+  },
+  "by_type": {
+    "always-single": {
+      "comparison_query": 1.0,
+      "inference_query": 0.6666666666666666,
+      "temporal_query": 0.0,
+      "null_query": 1.0
+    },
+    "always-multi": {
+      "comparison_query": 1.0,
+      "inference_query": 1.0,
+      "temporal_query": 0.3333333333333333,
+      "null_query": 1.0
+    },
+    "adaptive-llm": {
+      "comparison_query": 1.0,
+      "inference_query": 1.0,
+      "temporal_query": 0.3333333333333333,
+      "null_query": 1.0
+    },
+    "adaptive-rule": {
+      "comparison_query": 1.0,
+      "inference_query": 1.0,
+      "temporal_query": 0.3333333333333333,
+      "null_query": 1.0
+    },
+    "adaptive-llm+fallback": {
+      "comparison_query": 1.0,
+      "inference_query": 1.0,
+      "temporal_query": 0.3333333333333333,
+      "null_query": 1.0
+    }
+  },
+  "evidence_in_context": {
+    "single": [
+      0.5925925925925926,
+      0.1111111111111111
+    ],
+    "multi": [
+      0.8518518518518519,
+      0.6666666666666666
+    ]
+  },
+  "fallback": {
+    "checked": 10,
+    "fired": 3,
+    "no_citation": 0,
+    "unsupported": 3
+  },
+  "usage": {
+    "calls": 66,
+    "input_tokens": 181340,
+    "output_tokens": 8329,
+    "spent": {
+      "calls": 66,
+      "input_tokens": 181340,
+      "output_tokens": 8329
+    },
+    "errors": 0,
+    "cost_usd": 0.0222985,
+    "note": "calls / tokens: every distinct API call this table depends on, counted once (cached or not)"
+  },
+  "examples": [
+    [
+      "SQuAD 题，adaptive-llm（56e0c0c7231d4119001ac375，标准答案 'Dane'）",
+      {
+        "question": "What was Tesla's brother's name?",
+        "route": "single",
+        "route_reason": "The question asks for a single biographical fact about Nikola Tesla that is likely stated in one Wikipedia paragraph, so one search suffices.",
+        "router": "claude:claude-haiku-5-5",
+        "sub_questions": [],
+        "steps": [
+          {
+            "stage": "route",
+            "ms": 1412.9595999838784,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 1090,
+            "output_tokens": 65,
+            "api_call": true,
+            "detail": "The question asks for a single biographical fact about Nikola Tesla that is likely stated in one Wikipedia paragraph, so one search suffices."
+          },
+          {
+            "stage": "retrieve",
+            "ms": 1761.9581999606453,
+            "query": "What was Tesla's brother's name?",
+            "chunk_ids": [
+              153,
+              148,
+              152,
+              215,
+              164,
+              226
+            ],
+            "scores": [
+              5.3408,
+              0.7681,
+              0.337,
+              -0.3747,
+              -1.0091,
+              -1.3785
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "generate",
+            "ms": 1026.063100027386,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 1836,
+            "output_tokens": 27,
+            "api_call": true,
+            "detail": null
+          }
+        ],
+        "context_chunk_ids": [
+          153,
+          148,
+          152,
+          215,
+          164,
+          226
+        ],
+        "answer": "Dane",
+        "answerable": true,
+        "citations": [
+          1
+        ],
+        "refusal_reason": null,
+        "fallback": null,
+        "retries": 0,
+        "refused": false,
+        "api_calls": 2,
+        "input_tokens": 2926,
+        "output_tokens": 92,
+        "latency_ms": 4200.98089997191
+      }
+    ],
+    [
+      "MultiHop 多跳题，adaptive-llm（mh2205，标准答案 'Yes'）",
+      {
+        "question": "Does the article from 'The Independent - Life and Style' about Taylor Swift being Time’s Person of the Year claim that she is open about her relationship with the same individual that 'The Independent - Life and Style' reports Travis Kelce invited to one of his games at Arrowhead Stadium?",
+        "route": "multi",
+        "route_reason": "Answering requires facts from two separate Independent - Life and Style articles (the Time Person of the Year piece and the Kelce game-invitation report) and comparing the individuals named in each, which is a cross-article comparison.",
+        "router": "claude:claude-haiku-5-5",
+        "sub_questions": [
+          "What does The Independent - Life and Style article about Taylor Swift being Time's Person of the Year say about her being open about her relationship?",
+          "Who does The Independent - Life and Style report Travis Kelce invited to one of his games at Arrowhead Stadium?",
+          "Is the person Taylor Swift is reported as openly dating in The Independent - Life and Style's Time Person of the Year article the same individual Travis Kelce invited to an Arrowhead Stadium game according to The Independent - Life and Style?"
+        ],
+        "steps": [
+          {
+            "stage": "route",
+            "ms": 4260.004699986894,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 1173,
+            "output_tokens": 89,
+            "api_call": true,
+            "detail": "Answering requires facts from two separate Independent - Life and Style articles (the Time Person of the Year piece and the Kelce game-invitation report) and comparing the individuals named in each, which is a cross-article comparison."
+          },
+          {
+            "stage": "decompose",
+            "ms": 1551.3065999839455,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 506,
+            "output_tokens": 177,
+            "api_call": true,
+            "detail": "What does The Independent - Life and Style article about Taylor Swift being Time's Person of the Year say about her being open about her relationship? || Who does The Independent - Life and Style report Travis Kelce invited to one of his games at Arrowhead Stadium? || Is the person Taylor Swift is reported as openly dating in The Independent - Life and Style's Time Person of the Year article the same individual Travis Kelce invited to an Arrowhead Stadium game according to The Independent - Life and Style?"
+          },
+          {
+            "stage": "retrieve",
+            "ms": 2335.661599994637,
+            "query": "Does the article from 'The Independent - Life and Style' about Taylor Swift being Time’s Person of the Year claim that she is open about her relationship with the same individual that 'The Independent - Life and Style' reports Travis Kelce invited to one of his games at Arrowhead Stadium?",
+            "chunk_ids": [
+              574,
+              575,
+              576,
+              4345
+            ],
+            "scores": [
+              5.9194,
+              5.6094,
+              5.5467,
+              4.7935
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "retrieve",
+            "ms": 2295.896800002083,
+            "query": "What does The Independent - Life and Style article about Taylor Swift being Time's Person of the Year say about her being open about her relationship?",
+            "chunk_ids": [
+              576,
+              580,
+              574,
+              575
+            ],
+            "scores": [
+              7.7606,
+              7.4661,
+              7.2749,
+              7.187
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "retrieve",
+            "ms": 3143.7478000298142,
+            "query": "Who does The Independent - Life and Style report Travis Kelce invited to one of his games at Arrowhead Stadium?",
+            "chunk_ids": [
+              569,
+              248,
+              251,
+              4345
+            ],
+            "scores": [
+              6.664,
+              6.1258,
+              6.0513,
+              6.0404
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "retrieve",
+            "ms": 3400.314799975604,
+            "query": "Is the person Taylor Swift is reported as openly dating in The Independent - Life and Style's Time Person of the Year article the same individual Travis Kelce invited to an Arrowhead Stadium game according to The Independent - Life and Style?",
+            "chunk_ids": [
+              574,
+              4345,
+              2656,
+              4350
+            ],
+            "scores": [
+              5.4733,
+              4.8231,
+              4.7077,
+              4.0155
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "generate",
+            "ms": 2414.2771000042558,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 4889,
+            "output_tokens": 331,
+            "api_call": true,
+            "detail": null
+          }
+        ],
+        "context_chunk_ids": [
+          574,
+          576,
+          569,
+          575,
+          580,
+          248,
+          4345,
+          251,
+          2656,
+          4350
+        ],
+        "answer": "Yes",
+        "answerable": true,
+        "citations": [
+          2,
+          3,
+          4
+        ],
+        "refusal_reason": null,
+        "fallback": null,
+        "retries": 0,
+        "refused": false,
+        "api_calls": 3,
+        "input_tokens": 6568,
+        "output_tokens": 597,
+        "latency_ms": 19401.209399977233
+      }
+    ],
+    [
+      "MultiHop null 题，adaptive-llm（mh681，标准答案 'Insufficient information.'）",
+      {
+        "question": "Considering the information from an article in The New York Times detailing Houdini's most famous escape acts and a piece from The Guardian discussing Houdini's rivalry with spiritualists, which city, beginning with the letter 'B', is both the location of one of Houdini's most daring performances and the place where he had a notable public dispute with a prominent spiritualist?",
+        "route": "multi",
+        "route_reason": "The question requires combining facts from a New York Times article on Houdini's escapes and a Guardian article on his spiritualist rivalry to identify the city, so it spans two sources.",
+        "router": "claude:claude-haiku-5-5",
+        "sub_questions": [
+          "Which city beginning with the letter B was the location of one of Harry Houdini's most daring escape performances, according to a New York Times article about Houdini's most famous escape acts?",
+          "Which city beginning with the letter B was the place where Harry Houdini had a notable public dispute with a prominent spiritualist, according to a Guardian article about Houdini's rivalry with spiritualists?"
+        ],
+        "steps": [
+          {
+            "stage": "route",
+            "ms": 1463.0446000373922,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 1191,
+            "output_tokens": 75,
+            "api_call": true,
+            "detail": "The question requires combining facts from a New York Times article on Houdini's escapes and a Guardian article on his spiritualist rivalry to identify the city, so it spans two sources."
+          },
+          {
+            "stage": "decompose",
+            "ms": 1591.5944000007585,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 524,
+            "output_tokens": 136,
+            "api_call": true,
+            "detail": "Which city beginning with the letter B was the location of one of Harry Houdini's most daring escape performances, according to a New York Times article about Houdini's most famous escape acts? || Which city beginning with the letter B was the place where Harry Houdini had a notable public dispute with a prominent spiritualist, according to a Guardian article about Houdini's rivalry with spiritualists?"
+          },
+          {
+            "stage": "retrieve",
+            "ms": 2623.6940000089817,
+            "query": "Considering the information from an article in The New York Times detailing Houdini's most famous escape acts and a piece from The Guardian discussing Houdini's rivalry with spiritualists, which city, beginning with the letter 'B', is both the location of one of Houdini's most daring performances and the place where he had a notable public dispute with a prominent spiritualist?",
+            "chunk_ids": [
+              4707,
+              4690,
+              4702,
+              4706
+            ],
+            "scores": [
+              -3.2593,
+              -3.4375,
+              -5.037,
+              -5.2961
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "retrieve",
+            "ms": 2490.5782000278123,
+            "query": "Which city beginning with the letter B was the location of one of Harry Houdini's most daring escape performances, according to a New York Times article about Houdini's most famous escape acts?",
+            "chunk_ids": [
+              4679,
+              3876,
+              4702,
+              5470
+            ],
+            "scores": [
+              -8.5296,
+              -8.6648,
+              -8.7958,
+              -9.0703
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "retrieve",
+            "ms": 3039.0029999543913,
+            "query": "Which city beginning with the letter B was the place where Harry Houdini had a notable public dispute with a prominent spiritualist, according to a Guardian article about Houdini's rivalry with spiritualists?",
+            "chunk_ids": [
+              4828,
+              7585,
+              7265,
+              4826
+            ],
+            "scores": [
+              -9.5164,
+              -9.6265,
+              -9.6918,
+              -9.8927
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "generate",
+            "ms": 1223.174899991136,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 4743,
+            "output_tokens": 22,
+            "api_call": true,
+            "detail": null
+          }
+        ],
+        "context_chunk_ids": [
+          4707,
+          4679,
+          4828,
+          4690,
+          3876,
+          7585,
+          4702,
+          7265,
+          4706,
+          5470
+        ],
+        "answer": "",
+        "answerable": false,
+        "citations": [],
+        "refusal_reason": "generator",
+        "fallback": null,
+        "retries": 0,
+        "refused": true,
+        "api_calls": 3,
+        "input_tokens": 6458,
+        "output_tokens": 233,
+        "latency_ms": 12431.089100020472
+      }
+    ]
+  ]
+}

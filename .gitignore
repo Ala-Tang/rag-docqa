@@ -8,3 +8,4 @@ __pycache__/
 results/*.questions.jsonl
 !results/eval.questions.jsonl
 docs/INTERVIEW.md
+docs/notes/

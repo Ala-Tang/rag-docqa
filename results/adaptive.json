@@ -1,0 +1,1006 @@
+{
+  "command": "uv run --env-file .env python -m ragqa.eval_adaptive --per-type 50 --squad 100 --name adaptive",
+  "config": {
+    "per_type": 50,
+    "multihop_questions": 200,
+    "squad_questions": 100,
+    "seed": 0,
+    "offset": 0,
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "single_k": 6,
+    "per_sub": 4,
+    "max_context": 10,
+    "rerank_depth": 20
+  },
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16
+  },
+  "routers": {
+    "llm": {
+      "accuracy": 0.9166666666666666,
+      "accuracy_ci95": [
+        0.8798776190248736,
+        0.94291952264368
+      ],
+      "confusion": {
+        "multi": {
+          "multi": 147,
+          "single": 3
+        },
+        "refuse": {
+          "multi": 9,
+          "refuse": 41
+        },
+        "single": {
+          "single": 87,
+          "multi": 4,
+          "refuse": 9
+        }
+      },
+      "questions": 300
+    },
+    "rule": {
+      "accuracy": 0.95,
+      "accuracy_ci95": [
+        0.9191522802928904,
+        0.9694686327091473
+      ],
+      "confusion": {
+        "multi": {
+          "multi": 150
+        },
+        "refuse": {
+          "multi": 12,
+          "refuse": 38
+        },
+        "single": {
+          "single": 97,
+          "multi": 3
+        }
+      },
+      "questions": 300
+    }
+  },
+  "routers_by_pool": {
+    "multihop": {
+      "llm": {
+        "accuracy": 0.94,
+        "accuracy_ci95": [
+          0.8980673646931491,
+          0.9653481500987285
+        ],
+        "confusion": {
+          "multi": {
+            "multi": 147,
+            "single": 3
+          },
+          "refuse": {
+            "multi": 9,
+            "refuse": 41
+          }
+        },
+        "questions": 200
+      },
+      "rule": {
+        "accuracy": 0.94,
+        "accuracy_ci95": [
+          0.8980673646931491,
+          0.9653481500987285
+        ],
+        "confusion": {
+          "multi": {
+            "multi": 150
+          },
+          "refuse": {
+            "multi": 12,
+            "refuse": 38
+          }
+        },
+        "questions": 200
+      }
+    },
+    "squad": {
+      "llm": {
+        "accuracy": 0.87,
+        "accuracy_ci95": [
+          0.7901947810519012,
+          0.9224290614158575
+        ],
+        "confusion": {
+          "single": {
+            "single": 87,
+            "multi": 4,
+            "refuse": 9
+          }
+        },
+        "questions": 100
+      },
+      "rule": {
+        "accuracy": 0.97,
+        "accuracy_ci95": [
+          0.915479219195973,
+          0.9897456617765851
+        ],
+        "confusion": {
+          "single": {
+            "single": 97,
+            "multi": 3
+          }
+        },
+        "questions": 100
+      }
+    }
+  },
+  "systems": {
+    "all": {
+      "always-single": {
+        "questions": 300,
+        "accuracy": 0.5966666666666667,
+        "accuracy_ci95": [
+          0.5402701497811767,
+          0.6506187870859278
+        ],
+        "answerable_questions": 250,
+        "answerable_accuracy": 0.516,
+        "null_questions": 50,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.456,
+        "api_calls": 1.0,
+        "input_tokens": 3172.7233333333334,
+        "output_tokens": 102.08666666666667,
+        "cost_usd_per_1k": 0.3683156666666667,
+        "latency_ms": {
+          "mean": 3414.595988332682,
+          "p50": 3253.9219999453053,
+          "p95": 5629.433499940205
+        },
+        "routes": {
+          "single": 300
+        },
+        "fallbacks": 0
+      },
+      "always-multi": {
+        "questions": 300,
+        "accuracy": 0.7566666666666667,
+        "accuracy_ci95": [
+          0.7050638169697229,
+          0.8017792222981063
+        ],
+        "answerable_questions": 250,
+        "answerable_accuracy": 0.708,
+        "null_questions": 50,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.24,
+        "api_calls": 2.0,
+        "input_tokens": 4621.56,
+        "output_tokens": 224.53333333333333,
+        "cost_usd_per_1k": 0.5744226666666667,
+        "latency_ms": {
+          "mean": 9176.053328333073,
+          "p50": 9141.438299964648,
+          "p95": 14217.02009998262
+        },
+        "routes": {
+          "multi": 300
+        },
+        "fallbacks": 0
+      },
+      "adaptive-llm": {
+        "questions": 300,
+        "accuracy": 0.7333333333333333,
+        "accuracy_ci95": [
+          0.6805715919237879,
+          0.7801948074106021
+        ],
+        "answerable_questions": 250,
+        "answerable_accuracy": 0.68,
+        "null_questions": 50,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.28,
+        "api_calls": 2.3666666666666667,
+        "input_tokens": 4783.086666666667,
+        "output_tokens": 257.72,
+        "cost_usd_per_1k": 0.6071686666666667,
+        "latency_ms": {
+          "mean": 8098.471149332472,
+          "p50": 8494.93019998772,
+          "p95": 15756.307699950412
+        },
+        "routes": {
+          "multi": 160,
+          "single": 90,
+          "refuse": 50
+        },
+        "fallbacks": 0
+      },
+      "adaptive-rule": {
+        "questions": 300,
+        "accuracy": 0.7566666666666667,
+        "accuracy_ci95": [
+          0.7050638169697229,
+          0.8017792222981063
+        ],
+        "answerable_questions": 250,
+        "answerable_accuracy": 0.708,
+        "null_questions": 50,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.248,
+        "api_calls": 1.4233333333333333,
+        "input_tokens": 3783.8533333333335,
+        "output_tokens": 188.73666666666668,
+        "cost_usd_per_1k": 0.47275366666666674,
+        "latency_ms": {
+          "mean": 6834.414506001437,
+          "p50": 7369.9684999883175,
+          "p95": 14201.93310000468
+        },
+        "routes": {
+          "multi": 165,
+          "refuse": 38,
+          "single": 97
+        },
+        "fallbacks": 0
+      },
+      "adaptive-llm+fallback": {
+        "questions": 300,
+        "accuracy": 0.6666666666666666,
+        "accuracy_ci95": [
+          0.6115114164576771,
+          0.7176074402097443
+        ],
+        "answerable_questions": 250,
+        "answerable_accuracy": 0.6,
+        "null_questions": 50,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.284,
+        "api_calls": 2.966666666666667,
+        "input_tokens": 6939.843333333333,
+        "output_tokens": 329.0566666666667,
+        "cost_usd_per_1k": 0.8585126666666666,
+        "latency_ms": {
+          "mean": 9080.523849999105,
+          "p50": 8902.4166999734,
+          "p95": 17513.32300005015
+        },
+        "routes": {
+          "multi": 160,
+          "single": 90,
+          "refuse": 50
+        },
+        "fallbacks": 28
+      }
+    },
+    "multihop": {
+      "always-single": {
+        "questions": 200,
+        "accuracy": 0.455,
+        "accuracy_ci95": [
+          0.38748099090226035,
+          0.5242151496303886
+        ],
+        "answerable_questions": 150,
+        "answerable_accuracy": 0.2733333333333333,
+        "null_questions": 50,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.7,
+        "api_calls": 1.0,
+        "input_tokens": 3575.58,
+        "output_tokens": 122.075,
+        "cost_usd_per_1k": 0.4185955,
+        "latency_ms": {
+          "mean": 3746.7478129969095,
+          "p50": 3539.2630999558605,
+          "p95": 5878.0178999877535
+        },
+        "routes": {
+          "single": 200
+        },
+        "fallbacks": 0
+      },
+      "always-multi": {
+        "questions": 200,
+        "accuracy": 0.695,
+        "accuracy_ci95": [
+          0.6280132012185453,
+          0.7546368564733095
+        ],
+        "answerable_questions": 150,
+        "answerable_accuracy": 0.5933333333333334,
+        "null_questions": 50,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.35333333333333333,
+        "api_calls": 2.0,
+        "input_tokens": 5642.18,
+        "output_tokens": 278.705,
+        "cost_usd_per_1k": 0.7035705,
+        "latency_ms": {
+          "mean": 10692.553291500662,
+          "p50": 10658.399500069208,
+          "p95": 14668.298200063873
+        },
+        "routes": {
+          "multi": 200
+        },
+        "fallbacks": 0
+      },
+      "adaptive-llm": {
+        "questions": 200,
+        "accuracy": 0.69,
+        "accuracy_ci95": [
+          0.622826945087378,
+          0.75001157266366
+        ],
+        "answerable_questions": 150,
+        "answerable_accuracy": 0.5866666666666667,
+        "null_questions": 50,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.36,
+        "api_calls": 2.575,
+        "input_tokens": 5540.765,
+        "output_tokens": 324.025,
+        "cost_usd_per_1k": 0.716089,
+        "latency_ms": {
+          "mean": 10088.507436497603,
+          "p50": 11443.371199944522,
+          "p95": 16109.88990002079
+        },
+        "routes": {
+          "multi": 156,
+          "single": 3,
+          "refuse": 41
+        },
+        "fallbacks": 0
+      },
+      "adaptive-rule": {
+        "questions": 200,
+        "accuracy": 0.695,
+        "accuracy_ci95": [
+          0.6280132012185453,
+          0.7546368564733095
+        ],
+        "answerable_questions": 150,
+        "answerable_accuracy": 0.5933333333333334,
+        "null_questions": 50,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.35333333333333333,
+        "api_calls": 1.62,
+        "input_tokens": 4488.495,
+        "output_tokens": 250.945,
+        "cost_usd_per_1k": 0.574322,
+        "latency_ms": {
+          "mean": 8813.749350999715,
+          "p50": 9831.462100031786,
+          "p95": 14548.660799919162
+        },
+        "routes": {
+          "multi": 162,
+          "refuse": 38
+        },
+        "fallbacks": 0
+      },
+      "adaptive-llm+fallback": {
+        "questions": 200,
+        "accuracy": 0.6,
+        "accuracy_ci95": [
+          0.5308354385001253,
+          0.6653953603162106
+        ],
+        "answerable_questions": 150,
+        "answerable_accuracy": 0.4666666666666667,
+        "null_questions": 50,
+        "null_refusal_rate": 1.0,
+        "false_refusal_rate": 0.36666666666666664,
+        "api_calls": 3.055,
+        "input_tokens": 7880.075,
+        "output_tokens": 398.215,
+        "cost_usd_per_1k": 0.987115,
+        "latency_ms": {
+          "mean": 10968.069307497935,
+          "p50": 12532.82380005112,
+          "p95": 17911.554499878548
+        },
+        "routes": {
+          "multi": 156,
+          "single": 3,
+          "refuse": 41
+        },
+        "fallbacks": 24
+      }
+    },
+    "squad": {
+      "always-single": {
+        "questions": 100,
+        "accuracy": 0.88,
+        "accuracy_ci95": [
+          0.8018773199709163,
+          0.9300066263473222
+        ],
+        "answerable_questions": 100,
+        "answerable_accuracy": 0.88,
+        "null_questions": 0,
+        "null_refusal_rate": null,
+        "false_refusal_rate": 0.09,
+        "api_calls": 1.0,
+        "input_tokens": 2367.01,
+        "output_tokens": 62.11,
+        "cost_usd_per_1k": 0.267756,
+        "latency_ms": {
+          "mean": 2750.292339004227,
+          "p50": 2609.871299995575,
+          "p95": 3953.0835000332445
+        },
+        "routes": {
+          "single": 100
+        },
+        "fallbacks": 0
+      },
+      "always-multi": {
+        "questions": 100,
+        "accuracy": 0.88,
+        "accuracy_ci95": [
+          0.8018773199709163,
+          0.9300066263473222
+        ],
+        "answerable_questions": 100,
+        "answerable_accuracy": 0.88,
+        "null_questions": 0,
+        "null_refusal_rate": null,
+        "false_refusal_rate": 0.07,
+        "api_calls": 2.0,
+        "input_tokens": 2580.32,
+        "output_tokens": 116.19,
+        "cost_usd_per_1k": 0.31612700000000005,
+        "latency_ms": {
+          "mean": 6143.053401997895,
+          "p50": 5716.742100077681,
+          "p95": 8887.702500098385
+        },
+        "routes": {
+          "multi": 100
+        },
+        "fallbacks": 0
+      },
+      "adaptive-llm": {
+        "questions": 100,
+        "accuracy": 0.82,
+        "accuracy_ci95": [
+          0.7333246397578691,
+          0.8829986834574896
+        ],
+        "answerable_questions": 100,
+        "answerable_accuracy": 0.82,
+        "null_questions": 0,
+        "null_refusal_rate": null,
+        "false_refusal_rate": 0.16,
+        "api_calls": 1.95,
+        "input_tokens": 3267.73,
+        "output_tokens": 125.11,
+        "cost_usd_per_1k": 0.38932800000000006,
+        "latency_ms": {
+          "mean": 4118.398575002211,
+          "p50": 3975.693400017917,
+          "p95": 5872.689600044396
+        },
+        "routes": {
+          "single": 87,
+          "multi": 4,
+          "refuse": 9
+        },
+        "fallbacks": 0
+      },
+      "adaptive-rule": {
+        "questions": 100,
+        "accuracy": 0.88,
+        "accuracy_ci95": [
+          0.8018773199709163,
+          0.9300066263473222
+        ],
+        "answerable_questions": 100,
+        "answerable_accuracy": 0.88,
+        "null_questions": 0,
+        "null_refusal_rate": null,
+        "false_refusal_rate": 0.09,
+        "api_calls": 1.03,
+        "input_tokens": 2374.57,
+        "output_tokens": 64.32,
+        "cost_usd_per_1k": 0.269617,
+        "latency_ms": {
+          "mean": 2875.7448160048807,
+          "p50": 2645.2362000127323,
+          "p95": 4223.699799971655
+        },
+        "routes": {
+          "single": 97,
+          "multi": 3
+        },
+        "fallbacks": 0
+      },
+      "adaptive-llm+fallback": {
+        "questions": 100,
+        "accuracy": 0.8,
+        "accuracy_ci95": [
+          0.7111690380734977,
+          0.8666340774409013
+        ],
+        "answerable_questions": 100,
+        "answerable_accuracy": 0.8,
+        "null_questions": 0,
+        "null_refusal_rate": null,
+        "false_refusal_rate": 0.16,
+        "api_calls": 2.79,
+        "input_tokens": 5059.38,
+        "output_tokens": 190.74,
+        "cost_usd_per_1k": 0.601308,
+        "latency_ms": {
+          "mean": 5305.432935001445,
+          "p50": 5293.84660004871,
+          "p95": 7100.955400033854
+        },
+        "routes": {
+          "single": 87,
+          "multi": 4,
+          "refuse": 9
+        },
+        "fallbacks": 4
+      }
+    }
+  },
+  "by_type": {
+    "always-single": {
+      "comparison_query": 0.32,
+      "inference_query": 0.42,
+      "temporal_query": 0.08,
+      "null_query": 1.0
+    },
+    "always-multi": {
+      "comparison_query": 0.58,
+      "inference_query": 0.9,
+      "temporal_query": 0.3,
+      "null_query": 1.0
+    },
+    "adaptive-llm": {
+      "comparison_query": 0.58,
+      "inference_query": 0.88,
+      "temporal_query": 0.3,
+      "null_query": 1.0
+    },
+    "adaptive-rule": {
+      "comparison_query": 0.58,
+      "inference_query": 0.9,
+      "temporal_query": 0.3,
+      "null_query": 1.0
+    },
+    "adaptive-llm+fallback": {
+      "comparison_query": 0.48,
+      "inference_query": 0.82,
+      "temporal_query": 0.1,
+      "null_query": 1.0
+    }
+  },
+  "evidence_in_context": {
+    "single": [
+      0.525,
+      0.14666666666666667
+    ],
+    "multi": [
+      0.81,
+      0.5733333333333334
+    ]
+  },
+  "fallback": {
+    "checked": 180,
+    "fired": 28,
+    "no_citation": 0,
+    "unsupported": 28
+  },
+  "usage": {
+    "calls": 1380,
+    "input_tokens": 3329473,
+    "output_tokens": 141478,
+    "spent": {
+      "calls": 1370,
+      "input_tokens": 3315116,
+      "output_tokens": 140584
+    },
+    "errors": 0,
+    "cost_usd": 0.40368630000000005,
+    "note": "calls / tokens: every distinct API call this table depends on, counted once (cached or not)"
+  },
+  "examples": [
+    [
+      "SQuAD 题，adaptive-llm（56e0c0c7231d4119001ac375，标准答案 'Dane'）",
+      {
+        "question": "What was Tesla's brother's name?",
+        "route": "single",
+        "route_reason": "The question asks for a single biographical fact about Nikola Tesla that is likely stated in one Wikipedia paragraph, so one search suffices.",
+        "router": "claude:claude-haiku-5-5",
+        "sub_questions": [],
+        "steps": [
+          {
+            "stage": "route",
+            "ms": 1412.9595999838784,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 1090,
+            "output_tokens": 65,
+            "api_call": true,
+            "detail": "The question asks for a single biographical fact about Nikola Tesla that is likely stated in one Wikipedia paragraph, so one search suffices."
+          },
+          {
+            "stage": "retrieve",
+            "ms": 1326.5558000421152,
+            "query": "What was Tesla's brother's name?",
+            "chunk_ids": [
+              153,
+              148,
+              152,
+              215,
+              164,
+              226
+            ],
+            "scores": [
+              5.3408,
+              0.7681,
+              0.337,
+              -0.3747,
+              -1.0091,
+              -1.3785
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "generate",
+            "ms": 1026.063100027386,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 1836,
+            "output_tokens": 27,
+            "api_call": true,
+            "detail": null
+          }
+        ],
+        "context_chunk_ids": [
+          153,
+          148,
+          152,
+          215,
+          164,
+          226
+        ],
+        "answer": "Dane",
+        "answerable": true,
+        "citations": [
+          1
+        ],
+        "refusal_reason": null,
+        "fallback": null,
+        "retries": 0,
+        "refused": false,
+        "api_calls": 2,
+        "input_tokens": 2926,
+        "output_tokens": 92,
+        "latency_ms": 3765.5785000533797
+      }
+    ],
+    [
+      "MultiHop 多跳题，adaptive-llm（mh1595，标准答案 'Yes'）",
+      {
+        "question": "Does the TechCrunch article suggest that Caroline Ellison acted under the instruction of Sam Bankman-Fried in misusing customer funds, while The Verge article implies that Sam Bankman-Fried set a condition for withdrawal permissions based on FTX's total trading revenue, and does another TechCrunch article allege that Sam Bankman-Fried's motive for committing fraud was personal gain?",
+        "route": "multi",
+        "route_reason": "Answering requires cross-checking claims across several articles from TechCrunch and The Verge (both in the source list) and comparing what they report about Caroline Ellison, SBF, and motive, so it cannot be settled by one search.",
+        "router": "claude:claude-haiku-5-5",
+        "sub_questions": [
+          "Does the TechCrunch article suggest that Caroline Ellison acted under the instruction of Sam Bankman-Fried in misusing customer funds?",
+          "Does The Verge article imply that Sam Bankman-Fried set a condition for withdrawal permissions based on FTX's total trading revenue?",
+          "Does another TechCrunch article allege that Sam Bankman-Fried's motive for committing fraud was personal gain?"
+        ],
+        "steps": [
+          {
+            "stage": "route",
+            "ms": 2534.339000005275,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 1213,
+            "output_tokens": 90,
+            "api_call": true,
+            "detail": "Answering requires cross-checking claims across several articles from TechCrunch and The Verge (both in the source list) and comparing what they report about Caroline Ellison, SBF, and motive, so it cannot be settled by one search."
+          },
+          {
+            "stage": "decompose",
+            "ms": 1415.3888000291772,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 546,
+            "output_tokens": 152,
+            "api_call": true,
+            "detail": "Does the TechCrunch article suggest that Caroline Ellison acted under the instruction of Sam Bankman-Fried in misusing customer funds? || Does The Verge article imply that Sam Bankman-Fried set a condition for withdrawal permissions based on FTX's total trading revenue? || Does another TechCrunch article allege that Sam Bankman-Fried's motive for committing fraud was personal gain?"
+          },
+          {
+            "stage": "retrieve",
+            "ms": 1873.6657000263222,
+            "query": "Does the TechCrunch article suggest that Caroline Ellison acted under the instruction of Sam Bankman-Fried in misusing customer funds, while The Verge article implies that Sam Bankman-Fried set a condition for withdrawal permissions based on FTX's total trading revenue, and does another TechCrunch article allege that Sam Bankman-Fried's motive for committing fraud was personal gain?",
+            "chunk_ids": [
+              1304,
+              765,
+              2472,
+              2665
+            ],
+            "scores": [
+              4.1322,
+              3.768,
+              3.6422,
+              3.5801
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "retrieve",
+            "ms": 1655.1949999993667,
+            "query": "Does the TechCrunch article suggest that Caroline Ellison acted under the instruction of Sam Bankman-Fried in misusing customer funds?",
+            "chunk_ids": [
+              4288,
+              4290,
+              364,
+              4298
+            ],
+            "scores": [
+              4.3993,
+              4.136,
+              3.9193,
+              3.785
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "retrieve",
+            "ms": 1807.6145999948494,
+            "query": "Does The Verge article imply that Sam Bankman-Fried set a condition for withdrawal permissions based on FTX's total trading revenue?",
+            "chunk_ids": [
+              1883,
+              1277,
+              2480,
+              4448
+            ],
+            "scores": [
+              4.2117,
+              3.1304,
+              2.9871,
+              2.843
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "retrieve",
+            "ms": 1824.292199977208,
+            "query": "Does another TechCrunch article allege that Sam Bankman-Fried's motive for committing fraud was personal gain?",
+            "chunk_ids": [
+              1305,
+              760,
+              4290,
+              120
+            ],
+            "scores": [
+              3.7374,
+              3.2464,
+              2.8682,
+              2.5987
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "generate",
+            "ms": 1250.331700022798,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 4957,
+            "output_tokens": 22,
+            "api_call": true,
+            "detail": null
+          }
+        ],
+        "context_chunk_ids": [
+          1304,
+          4288,
+          1883,
+          1305,
+          765,
+          4290,
+          1277,
+          760,
+          2472,
+          364
+        ],
+        "answer": "",
+        "answerable": false,
+        "citations": [],
+        "refusal_reason": "generator",
+        "fallback": null,
+        "retries": 0,
+        "refused": true,
+        "api_calls": 3,
+        "input_tokens": 6716,
+        "output_tokens": 264,
+        "latency_ms": 12360.827000054996
+      }
+    ],
+    [
+      "MultiHop null 题，adaptive-llm（mh2026，标准答案 'Insufficient information.'）",
+      {
+        "question": "Considering the information from an article in The New York Times about the decline in bee populations affecting pollination and a separate article from The Guardian discussing the impact of climate change on the blooming periods of flowers, which letter represents the first initial of the scientist who has conducted extensive research on both phenomena and has proposed a widely-recognized theory linking these issues?",
+        "route": "multi",
+        "route_reason": "The question requires combining facts from a New York Times article on bee decline and a Guardian article on flowering periods to identify a scientist, which needs two or more sources.",
+        "router": "claude:claude-haiku-5-5",
+        "sub_questions": [
+          "Which scientist has conducted extensive research on bee population decline affecting pollination, as covered by The New York Times?",
+          "Which scientist has conducted extensive research on climate change effects on flower blooming periods, as covered by The Guardian?",
+          "Which scientist has proposed a widely recognized theory linking bee population decline and climate change effects on flowering times?"
+        ],
+        "steps": [
+          {
+            "stage": "route",
+            "ms": 1346.910999971442,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 1189,
+            "output_tokens": 69,
+            "api_call": true,
+            "detail": "The question requires combining facts from a New York Times article on bee decline and a Guardian article on flowering periods to identify a scientist, which needs two or more sources."
+          },
+          {
+            "stage": "decompose",
+            "ms": 1530.8564000297338,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 522,
+            "output_tokens": 126,
+            "api_call": true,
+            "detail": "Which scientist has conducted extensive research on bee population decline affecting pollination, as covered by The New York Times? || Which scientist has conducted extensive research on climate change effects on flower blooming periods, as covered by The Guardian? || Which scientist has proposed a widely recognized theory linking bee population decline and climate change effects on flowering times?"
+          },
+          {
+            "stage": "retrieve",
+            "ms": 989.135800045915,
+            "query": "Considering the information from an article in The New York Times about the decline in bee populations affecting pollination and a separate article from The Guardian discussing the impact of climate change on the blooming periods of flowers, which letter represents the first initial of the scientist who has conducted extensive research on both phenomena and has proposed a widely-recognized theory linking these issues?",
+            "chunk_ids": [
+              3526,
+              3513,
+              7191,
+              1755
+            ],
+            "scores": [
+              -9.0384,
+              -9.1127,
+              -9.2045,
+              -10.1819
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "retrieve",
+            "ms": 885.2391999680549,
+            "query": "Which scientist has conducted extensive research on bee population decline affecting pollination, as covered by The New York Times?",
+            "chunk_ids": [
+              3513,
+              6842,
+              3519,
+              3511
+            ],
+            "scores": [
+              -8.3657,
+              -9.0922,
+              -9.32,
+              -9.7172
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "retrieve",
+            "ms": 1120.0316000031307,
+            "query": "Which scientist has conducted extensive research on climate change effects on flower blooming periods, as covered by The Guardian?",
+            "chunk_ids": [
+              3519,
+              2132,
+              3506,
+              3507
+            ],
+            "scores": [
+              -4.0198,
+              -4.3587,
+              -5.3164,
+              -5.9277
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "retrieve",
+            "ms": 1038.5461999685504,
+            "query": "Which scientist has proposed a widely recognized theory linking bee population decline and climate change effects on flowering times?",
+            "chunk_ids": [
+              3519,
+              3506,
+              3515,
+              3510
+            ],
+            "scores": [
+              -6.6785,
+              -7.1575,
+              -7.3935,
+              -7.7179
+            ],
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "api_call": false,
+            "detail": null
+          },
+          {
+            "stage": "generate",
+            "ms": 1097.0745999948122,
+            "query": null,
+            "chunk_ids": [],
+            "scores": [],
+            "input_tokens": 4747,
+            "output_tokens": 22,
+            "api_call": true,
+            "detail": null
+          }
+        ],
+        "context_chunk_ids": [
+          3526,
+          3513,
+          3519,
+          6842,
+          2132,
+          3506,
+          7191,
+          3515,
+          1755,
+          3511
+        ],
+        "answer": "",
+        "answerable": false,
+        "citations": [],
+        "refusal_reason": "generator",
+        "fallback": null,
+        "retries": 0,
+        "refused": true,
+        "api_calls": 3,
+        "input_tokens": 6458,
+        "output_tokens": 217,
+        "latency_ms": 8007.794799981639
+      }
+    ]
+  ]
+}

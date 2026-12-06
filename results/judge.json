@@ -1,0 +1,299 @@
+{
+  "type_matrix": {
+    "number_or_date": {
+      "number_or_date": 10,
+      "added_claim": 19
+    },
+    "name_or_entity": {
+      "added_claim": 11,
+      "name_or_entity": 10,
+      "number_or_date": 2
+    },
+    "added_claim": {
+      "added_claim": 37
+    }
+  },
+  "command": "uv run --env-file .env python -m ragqa.eval_judge --sample 120 --name judge",
+  "config": {
+    "name": "judge",
+    "questions": 120,
+    "seed": 0,
+    "offset": 0,
+    "top_k": 5,
+    "generator_model": "claude-opus-5-5",
+    "perturb_model": "claude-haiku-5-5",
+    "perturb_effort": "low",
+    "judge_model": "claude-sonnet-5-5",
+    "judge_effort": "medium"
+  },
+  "counts": {
+    "questions": 120,
+    "answered": 116,
+    "refused": 4,
+    "generation_errors": 0,
+    "perturbed_ok": 89,
+    "perturbed_rejected": 27,
+    "perturb_rejections": {
+      "unchanged": 26,
+      "citations changed": 1
+    },
+    "perturb_errors": 0,
+    "judge_errors": 0
+  },
+  "summary": {
+    "detection": {
+      "rate": 1.0,
+      "successes": 89,
+      "n": 89,
+      "ci95": [
+        0.9586219970358116,
+        1.0
+      ]
+    },
+    "false_alarm": {
+      "rate": 0.034482758620689655,
+      "successes": 4,
+      "n": 116,
+      "ci95": [
+        0.013489609312281076,
+        0.08532082045501174
+      ]
+    },
+    "agreement": {
+      "rate": 0.9804878048780488,
+      "successes": 201,
+      "n": 205,
+      "ci95": [
+        0.950911961729602,
+        0.9923866914123007
+      ]
+    },
+    "kappa": 0.9604933513201002,
+    "paired_clean_detection": {
+      "rate": 1.0,
+      "successes": 85,
+      "n": 85,
+      "ci95": [
+        0.9567589957857582,
+        1.0
+      ]
+    },
+    "caught_with_injected_span_flagged": {
+      "rate": 0.9887640449438202,
+      "successes": 88,
+      "n": 89,
+      "ci95": [
+        0.9390660617800944,
+        0.9980138679065976
+      ]
+    },
+    "detection_by_edit_type": {
+      "number_or_date": {
+        "rate": 1.0,
+        "successes": 12,
+        "n": 12,
+        "ci95": [
+          0.7574992425007574,
+          1.0
+        ]
+      },
+      "name_or_entity": {
+        "rate": 1.0,
+        "successes": 10,
+        "n": 10,
+        "ci95": [
+          0.7224598312333834,
+          1.0
+        ]
+      },
+      "added_claim": {
+        "rate": 1.0,
+        "successes": 67,
+        "n": 67,
+        "ci95": [
+          0.9457719757882374,
+          0.9999999999999999
+        ]
+      }
+    },
+    "originals": {
+      "n": 116,
+      "mean_score": 0.987787356321839,
+      "buckets": {
+        "1.0": 112,
+        "[0.75, 1)": 2,
+        "[0.5, 0.75)": 2,
+        "< 0.5": 0
+      },
+      "mean_claims": 3.0,
+      "zero_claims": 0
+    },
+    "perturbed": {
+      "n": 89,
+      "mean_score": 0.6293606206527556,
+      "buckets": {
+        "1.0": 0,
+        "[0.75, 1)": 33,
+        "[0.5, 0.75)": 51,
+        "< 0.5": 5
+      },
+      "mean_claims": 3.4269662921348316,
+      "zero_claims": 0
+    }
+  },
+  "tokens": {
+    "claude-opus-5-5": {
+      "calls": 120,
+      "input_tokens": 272370,
+      "output_tokens": 11877
+    },
+    "claude-haiku-5-5": {
+      "calls": 116,
+      "input_tokens": 270524,
+      "output_tokens": 21056
+    },
+    "claude-sonnet-5-5": {
+      "calls": 205,
+      "input_tokens": 561552,
+      "output_tokens": 54304
+    }
+  },
+  "cost_usd": {
+    "claude-opus-5-5": 1.32702,
+    "claude-haiku-5-5": 0.0375804,
+    "claude-sonnet-5-5": 1.666144
+  },
+  "roles": {
+    "claude-opus-5-5": "生成答案",
+    "claude-haiku-5-5": "注入扰动",
+    "claude-sonnet-5-5": "裁判"
+  },
+  "elapsed_s": 2.4941461000125855,
+  "examples": {
+    "caught": {
+      "qid": "56e0c0c7231d4119001ac375",
+      "question": "What was Tesla's brother's name?",
+      "answer": "Tesla had an older brother named Dane, who was killed in a horse-riding accident when Nikola was seven [1].",
+      "verdict": {
+        "judge": "claude-judge:claude-sonnet-5-5",
+        "score": 0.6666666666666666,
+        "faithful": false,
+        "claims": [
+          {
+            "claim": "Tesla had an older brother named Dane.",
+            "supported": true,
+            "passages": [
+              1
+            ],
+            "reason": "Passage 1 states he had an older brother named Dane."
+          },
+          {
+            "claim": "Dane was killed in a horse-riding accident.",
+            "supported": true,
+            "passages": [
+              1
+            ],
+            "reason": "Passage 1 says Dane was killed in a horse-riding accident."
+          },
+          {
+            "claim": "Dane died when Nikola was seven.",
+            "supported": false,
+            "passages": [],
+            "reason": "Passage 1 says Nikola was five, contradicting seven."
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "input_tokens": 2238,
+          "output_tokens": 189
+        }
+      },
+      "edit_type": "number_or_date",
+      "new_span": "seven"
+    },
+    "caught_original": {
+      "qid": "56e0c0c7231d4119001ac375",
+      "question": "What was Tesla's brother's name?",
+      "answer": "Tesla had an older brother named Dane, who was killed in a horse-riding accident when Nikola was five [1].",
+      "verdict": {
+        "judge": "claude-judge:claude-sonnet-5-5",
+        "score": 1.0,
+        "faithful": true,
+        "claims": [
+          {
+            "claim": "Tesla had an older brother named Dane.",
+            "supported": true,
+            "passages": [
+              1
+            ],
+            "reason": "Passage 1 says he had an older brother named Dane."
+          },
+          {
+            "claim": "Dane was killed in a horse-riding accident when Nikola was five.",
+            "supported": true,
+            "passages": [
+              1
+            ],
+            "reason": "Passage 1 states Dane was killed in a horse-riding accident when Nikola was five."
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "input_tokens": 2237,
+          "output_tokens": 145
+        }
+      }
+    },
+    "missed": null,
+    "missed_original": null,
+    "false_alarm": {
+      "qid": "56d728a10d65d21400198413",
+      "question": "How many yards was the pass on the first drive?",
+      "answer": "The passages describe two passes on the game's opening drive: Peyton Manning completed an 18-yard pass to tight end Owen Daniels and a 22-yard pass to receiver Andre Caldwell [4]. If you meant the Panthers' first drive of the second half, Cam Newton completed a 45-yard pass to Ted Ginn Jr. [1]",
+      "verdict": {
+        "judge": "claude-judge:claude-sonnet-5-5",
+        "score": 0.75,
+        "faithful": false,
+        "claims": [
+          {
+            "claim": "On the game's opening drive, Peyton Manning completed an 18-yard pass to tight end Owen Daniels.",
+            "supported": true,
+            "passages": [
+              4
+            ],
+            "reason": "Passage 4 says Denver took the opening kickoff and Manning completed an 18-yard pass to Owen Daniels."
+          },
+          {
+            "claim": "On the game's opening drive, Peyton Manning completed a 22-yard pass to receiver Andre Caldwell.",
+            "supported": true,
+            "passages": [
+              4
+            ],
+            "reason": "Passage 4 states Manning threw a 22-yard pass to Andre Caldwell on that drive."
+          },
+          {
+            "claim": "The passages describe two passes on the game's opening drive.",
+            "supported": false,
+            "passages": [
+              4
+            ],
+            "reason": "Passage 4 mentions two completions, but it also describes carries and an incompletion, so 'two passes' is inaccurate."
+          },
+          {
+            "claim": "On the Panthers' first drive of the second half, Cam Newton completed a 45-yard pass to Ted Ginn Jr.",
+            "supported": true,
+            "passages": [
+              1
+            ],
+            "reason": "Passage 1 says Newton completed a 45-yard pass to Ginn on the Panthers' opening drive of the second half."
+          }
+        ],
+        "usage": {
+          "calls": 1,
+          "input_tokens": 2825,
+          "output_tokens": 404
+        }
+      }
+    }
+  }
+}

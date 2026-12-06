@@ -1,0 +1,267 @@
+{
+  "command": "uv run --env-file .env python -m ragqa.eval_conversation",
+  "config": {
+    "data": "data/conversations/squad_conv.jsonl",
+    "conversations": 150,
+    "follow_ups": 216,
+    "system": "hybrid+rerank",
+    "passages": 2067,
+    "rewrite_model": "claude-haiku-5-5",
+    "rewrite_effort": "low",
+    "concat": "最近 3 轮的问题和标准答案 + 追问",
+    "mode": "follow_up"
+  },
+  "retrieval": {
+    "raw": {
+      "questions": 216,
+      "recall@1": 0.7222222222222222,
+      "recall@1_ci95": [
+        0.659003148994931,
+        0.7776748955607856
+      ],
+      "recall@5": 0.8425925925925926,
+      "recall@5_ci95": [
+        0.7880933702949828,
+        0.8851186150617467
+      ],
+      "recall@10": 0.875,
+      "recall@10_ci95": [
+        0.8242407321160006,
+        0.9126534680717711
+      ],
+      "mrr@10": 0.775924088771311,
+      "latency_ms": {
+        "mean": 1955.079252776125,
+        "p50": 1797.5430999649689,
+        "p95": 3105.054099985864
+      }
+    },
+    "history": {
+      "questions": 216,
+      "recall@1": 0.9675925925925926,
+      "recall@1_ci95": [
+        0.9346283209697888,
+        0.9842150644495313
+      ],
+      "recall@5": 1.0,
+      "recall@5_ci95": [
+        0.9825256002503623,
+        1.0
+      ],
+      "recall@10": 1.0,
+      "recall@10_ci95": [
+        0.9825256002503623,
+        1.0
+      ],
+      "mrr@10": 0.9837962962962963,
+      "latency_ms": {
+        "mean": 2123.4661319419197,
+        "p50": 2025.521799980197,
+        "p95": 3030.0431000068784
+      }
+    },
+    "concat": {
+      "questions": 216,
+      "recall@1": 0.9768518518518519,
+      "recall@1_ci95": [
+        0.9469652554392134,
+        0.9900730485032616
+      ],
+      "recall@5": 1.0,
+      "recall@5_ci95": [
+        0.9825256002503623,
+        1.0
+      ],
+      "recall@10": 1.0,
+      "recall@10_ci95": [
+        0.9825256002503623,
+        1.0
+      ],
+      "mrr@10": 0.9872685185185185,
+      "latency_ms": {
+        "mean": 1914.7155064802737,
+        "p50": 1830.5016999947838,
+        "p95": 2809.0606999467127
+      }
+    },
+    "rewrite": {
+      "questions": 216,
+      "recall@1": 0.9259259259259259,
+      "recall@1_ci95": [
+        0.8830724811415184,
+        0.9538937709236049
+      ],
+      "recall@5": 0.9814814814814815,
+      "recall@5_ci95": [
+        0.9533601149657861,
+        0.9927756482382665
+      ],
+      "recall@10": 0.9814814814814815,
+      "recall@10_ci95": [
+        0.9533601149657861,
+        0.9927756482382665
+      ],
+      "mrr@10": 0.9483024691358025,
+      "latency_ms": {
+        "mean": 1745.6741078731957,
+        "p50": 1702.1575999679044,
+        "p95": 2586.6115000098944
+      }
+    },
+    "gold": {
+      "questions": 216,
+      "recall@1": 0.8796296296296297,
+      "recall@1_ci95": [
+        0.8294731892069707,
+        0.9165184702423783
+      ],
+      "recall@5": 0.9675925925925926,
+      "recall@5_ci95": [
+        0.9346283209697888,
+        0.9842150644495313
+      ],
+      "recall@10": 0.9814814814814815,
+      "recall@10_ci95": [
+        0.9533601149657861,
+        0.9927756482382665
+      ],
+      "mrr@10": 0.9147817460317461,
+      "latency_ms": {
+        "mean": 1871.020884259552,
+        "p50": 1817.2408000100404,
+        "p95": 2758.6251000175253
+      }
+    }
+  },
+  "paired_vs_raw_r1": {
+    "history": {
+      "wins": 56,
+      "losses": 3
+    },
+    "concat": {
+      "wins": 56,
+      "losses": 1
+    },
+    "rewrite": {
+      "wins": 48,
+      "losses": 4
+    },
+    "gold": {
+      "wins": 39,
+      "losses": 5
+    }
+  },
+  "rewrite": {
+    "usage": {
+      "calls": 216,
+      "input_tokens": 156834,
+      "output_tokens": 7501
+    },
+    "estimated_cost_usd": 0.0194339,
+    "failures": {},
+    "similarity_to_gold": {
+      "exact": 0.16666666666666666,
+      "token_f1": 0.778161931962835
+    }
+  },
+  "examples": {
+    "good": [
+      {
+        "history": [
+          [
+            "Who were otachi?",
+            "non-Mongol physicians"
+          ]
+        ],
+        "follow_up": "What type of medicine did they focus on?",
+        "rewrite": "What type of medicine did otachi, the non-Mongol physicians, focus on?",
+        "gold": "What type of medicine did otachi focus on?",
+        "rank_of_gold_passage": {
+          "raw": 10,
+          "history": 1,
+          "concat": 1,
+          "rewrite": 1,
+          "gold": 1
+        }
+      },
+      {
+        "history": [
+          [
+            "What campaign did the Communist regime initiate after WWII?",
+            "\"Bricks for Warsaw\""
+          ]
+        ],
+        "follow_up": "What type of housing was erected in it as part of that process?",
+        "rewrite": "What type of housing was erected in Warsaw as part of the post-WWII 'Bricks for Warsaw' campaign initiated by the Communist regime?",
+        "gold": "What type of housing was erected in Warsaw as part of the Bricks for Warsaw process?",
+        "rank_of_gold_passage": {
+          "raw": 4,
+          "history": 1,
+          "concat": 1,
+          "rewrite": 1,
+          "gold": 1
+        }
+      },
+      {
+        "history": [
+          [
+            "What was Loudoun's plans for 1757?",
+            "attack on New France's capital, Quebec"
+          ]
+        ],
+        "follow_up": "What was the purpose of his troops at Fort Henry?",
+        "rewrite": "What was the purpose of Loudoun's troops at Fort Henry?",
+        "gold": "What was the purpose of Loudoun's troops at Fort Henry?",
+        "rank_of_gold_passage": {
+          "raw": 2,
+          "history": 1,
+          "concat": 1,
+          "rewrite": 1,
+          "gold": 1
+        }
+      },
+      {
+        "history": [
+          [
+            "What type of movement is the Muslim Brotherhood?",
+            "Islamist"
+          ]
+        ],
+        "follow_up": "How does its competence compare against what type of local governments?",
+        "rewrite": "How does the Muslim Brotherhood's competence compare against what type of local governments?",
+        "gold": "The Muslim Brotherhood's competence compares well against what type of local governments?",
+        "rank_of_gold_passage": {
+          "raw": 2,
+          "history": 1,
+          "concat": 1,
+          "rewrite": 1,
+          "gold": 1
+        }
+      }
+    ],
+    "bad": [
+      {
+        "history": [
+          [
+            "The inside of a ctenophore is lined with what?",
+            "epithelium"
+          ],
+          [
+            "What do those photocytes produce?",
+            "bioluminescence"
+          ]
+        ],
+        "follow_up": "What is its throat called?",
+        "rewrite": "What is the throat of a ctenophore called?",
+        "gold": "What is the throat called?",
+        "rank_of_gold_passage": {
+          "raw": 1,
+          "history": 2,
+          "concat": 2,
+          "rewrite": null,
+          "gold": 1
+        }
+      }
+    ]
+  }
+}
